@@ -1,0 +1,75 @@
+group,parameter,value,unit,justification
+Printer and material,Printer,Prusa i3 MK3S+ (Slicer Lab profile),,Course platform default; common open-frame FDM printer
+Printer and material,Firmware,Marlin-based (classic jerk; mesh bed levelling G80 with inductive probe),,As described by Slicer Lab printer profile
+Printer and material,Build volume (X x Y x Z),250 x 210 x 210,mm,Part (50 x 50 x 75 mm) fits in every orientation
+Printer and material,Filament type,PLA,,Suggested educational material; easy to print; low warping
+Printer and material,Filament diameter,1.75,mm,Matches printer
+Printer and material,Material density,1.24,g/cm3,PLA density; used by slicer to convert length to mass
+Printer and material,Spool price,27.99,per kg,Slicer default; used only for cost estimate
+Printer and material,Nozzle diameter,0.4,mm,Standard nozzle; suggested starting point
+Printer and material,Line (extrusion) width,0.45,mm,~1.1 x nozzle diameter; good wall bonding
+Printer and material,First layer line width,0.42,mm,Slicer default
+Layer and shell,Layer height,0.20,mm,Suggested nominal layer height; balance of time and quality
+Layer and shell,First layer height,0.20,mm,Same as normal layers
+Layer and shell,Wall count,3,lines,Suggested; 3 x 0.45 = 1.35 mm wall for stem and holes
+Layer and shell,Print outer wall first,off,,Slicer default
+Layer and shell,Seam position,Aligned (back),,Slicer default; keeps seam in one line
+Layer and shell,Top layers,5,layers,5 x 0.2 = 1.0 mm top skin
+Layer and shell,Bottom layers,4,layers,4 x 0.2 = 0.8 mm bottom skin
+Infill,Infill density,20,%,Suggested; adequate stiffness for a functional test part with moderate material use
+Infill,Infill pattern,Gyroid,,Slicer default; near-isotropic strength
+Infill,Connect infill lines,on,,Slicer default
+Infill,Infill/wall overlap,15,%,Slicer default
+Thermal and movement,Nozzle temperature,215,°C,Within PLA range (190-220 °C)
+Thermal and movement,Nozzle temperature first layer,215,°C,Same as other layers
+Thermal and movement,Bed temperature,60,°C,Typical PLA bed temperature
+Thermal and movement,Bed temperature first layer,60,°C,Same as other layers
+Thermal and movement,Max volumetric speed,15,mm3/s,Hot-end flow limit
+Thermal and movement,Flow,100,%,No flow correction
+Thermal and movement,Outer wall speed,25,mm/s,Slow for visible surface quality
+Thermal and movement,Inner wall speed,45,mm/s,Slicer default
+Thermal and movement,Small perimeter speed,25,mm/s,Slicer default; small holes
+Thermal and movement,Infill speed,80,mm/s,Slicer default
+Thermal and movement,Solid infill speed,80,mm/s,Slicer default
+Thermal and movement,Top surface speed,40,mm/s,Slicer default
+Thermal and movement,Bridge speed,25,mm/s,Slow for bridging over holes
+Thermal and movement,Support speed,50,mm/s,Slicer default
+Thermal and movement,First layer speed,20,mm/s,Slow for adhesion
+Thermal and movement,Travel speed,180,mm/s,Slicer default
+Thermal and movement,Default acceleration,1000,mm/s2,Slicer default
+Thermal and movement,Wall acceleration,800,mm/s2,Slicer default
+Thermal and movement,Infill acceleration,1000,mm/s2,Slicer default
+Thermal and movement,Bridge acceleration,1000,mm/s2,Slicer default
+Thermal and movement,First layer acceleration,800,mm/s2,Slicer default
+Thermal and movement,Fan speed,100,%,PLA needs strong cooling
+Thermal and movement,Fan off for first,1,layers,Better first-layer adhesion
+Thermal and movement,Bridge fan speed,100,%,Slicer default
+Thermal and movement,Minimum layer time,12,s,Slicer default; lets small layers cool
+Thermal and movement,Minimum print speed,15,mm/s,Slicer default
+Thermal and movement,Retraction,on,,Reduces stringing
+Thermal and movement,Retraction distance,0.8,mm,Direct-drive extruder
+Thermal and movement,Retraction speed,35,mm/s,Slicer default
+Thermal and movement,Min. travel for retraction,1,mm,Slicer default
+Thermal and movement,Retract on layer change,on,,Slicer default
+Thermal and movement,Combing,off,,Slicer default
+Thermal and movement,Z-hop when retracted,0.4,mm,Slicer default
+Support and adhesion,Generate support,ON (changed from default off),,Required by assignment for the main study
+Support and adhesion,Overhang angle threshold,55,°,"Measured from vertical (0° = vertical wall, 90° = flat ceiling); surfaces leaning more than 55° from vertical get support (= 35° from horizontal in PrusaSlicer convention). Slicer default"
+Support and adhesion,Support placement,Everywhere,,Slicer default; allows support on model surfaces
+Support and adhesion,Support density,15,%,Slicer default
+Support and adhesion,Support roof layers,2,layers,Slicer default
+Support and adhesion,Support XY distance,0.7,mm,Slicer default
+Support and adhesion,Support Z distance,1,layers,Slicer default (0.2 mm)
+Support and adhesion,Adhesion type,Skirt,,Slicer default
+Support and adhesion,Skirt distance,2,mm,Slicer default
+Support and adhesion,Skirt lines,1,lines,Slicer default
+Support and adhesion,Brim width,5,mm,Not active (adhesion type is skirt)
+Machine limits,Max speed X / Y / Z / E,200 / 200 / 12 / 120,mm/s,Firmware limits (not changed)
+Machine limits,Max acceleration X / Y / Z / E,1000 / 1000 / 200 / 5000,mm/s2,Firmware limits (not changed)
+Machine limits,Max print / retract acceleration,1250 / 1250,mm/s2,Firmware limits (not changed)
+Machine limits,Jerk X / Y / Z / E,8 / 8 / 0.4 / 4.5,mm/s,Firmware limits (not changed)
+G-code,Explain G-code with comments,on,,Makes G-code annotation (Q7) easier
+Positioning,Scale,100,%,Verified: 50.0 x 50.0 x 75.0 mm; 46.69 cm3; 26124 triangles
+Positioning,CAD axes,STL exported Z-up from Onshape (Y-up option off),,
+Positioning,Rotation / build direction,per run (H0: none; H1 and H2: see orientation_runs.csv),,
+Positioning,Move X / Move Y,0 / 0,mm,Part centred on bed
