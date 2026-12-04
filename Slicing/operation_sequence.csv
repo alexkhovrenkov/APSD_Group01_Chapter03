@@ -1,0 +1,21 @@
+step,run_id,stage,start_line,end_line,key_commands,purpose
+1,H1,File header,1,4,";LAYER_COUNT:250",Slicer comments: printer model; layer count (250); profile summary
+2,H1,Machine limits,5,10,"M201 X1000 Y1000 Z200 E5000; M203 X200 Y200 Z12 E120; M204 S1250 T1250; M205 X8 Y8 Z0.4 E4.5","Set firmware max accelerations (mm/s2), max feed rates (mm/s), print/retract acceleration and jerk; M73 P0 R122 reports 0% progress, 122 min remaining"
+3,H1,Printer checks,12,14,"M862.3 P ""MK3S""; M862.1 P0.4",Check that the file matches the printer model and the 0.4 mm nozzle
+4,H1,Positioning modes,15,16,G90; M83,G90 = absolute XYZ coordinates; M83 = relative extrusion (each E value is the amount for that move)
+5,H1,Heating,17,20,M104 S215; M140 S60; M190 S60; M109 S215,Set nozzle 215 °C and bed 60 °C without waiting (M104/M140); then wait for bed (M190) and nozzle (M109)
+6,H1,Homing and bed levelling,21,22,G28 W; G80 X87.71 Y80.21 W74.58 H49.58,Home all axes (W = without automatic mesh); mesh bed levelling only over the part footprint
+7,H1,Prime (intro line),23,29,G1 Z0.2 F720; G1 Y-3 F1000; G92 E0; G1 X60 E9 F1000; G1 X100 E12.5 F1000; G92 E0; M107,Lower to first-layer height; move outside print area; reset E; extrude intro line to prime the nozzle; reset E; part fan off for first layer
+8,H1,First layer start (layer 0),30,37,;LAYER:0 ;Z:0.2; G1 E-0.8 F2100; G1 Z0.6 F10800,Start of printing; layer 0 at Z = 0.2 mm; retract and Z-hop before travelling to the skirt
+9,H1,First layer: skirt,38,338,;TYPE:SKIRT; M204 S800; G1 ... E... F1200,Skirt loop around the part (primes flow and shows adhesion); first-layer acceleration 800 mm/s2; F1200 = 20 mm/s first-layer speed
+10,H1,First layer: walls,339,795,;TYPE:WALL-INNER; ;TYPE:WALL-OUTER,Inner then outer perimeters of the flange/arm footprint
+11,H1,First layer: bottom skin,796,1132,;TYPE:SKIN,Solid bottom infill of the full flange face in contact with the bed; M73 P8 R112 progress update at line 1132
+12,H1,Layer change 0 -> 1,1133,1145,;LAYER_CHANGE ;Z:0.4 ;LAYER:1; M106 S255; G1 E-0.8 F2100; G1 Z0.6 F10800; G1 Z0.4; G1 E0.8 F2100; G1 ... F2700,"New layer at Z = 0.4 mm; part fan switched to 100% from layer 2 (fan off for first layer); retract, Z-hop, travel, lower, unretract, start inner wall at F2700 = 45 mm/s"
+13,H1,Travel and retraction (example),1126,1131,G1 E-0.8 F2100; G1 Z0.6 F10800; G1 X156.602 Y91.01; G1 Z0.2; G1 E0.8 F2100,"Retract 0.8 mm at 35 mm/s; Z-hop 0.4 mm at 180 mm/s; travel without E (no plastic); lower; unretract; 1168 retractions in the whole file"
+14,H1,Normal layer: walls (layer 100),374039,374509,;LAYER:100; ;TYPE:WALL-INNER; ;TYPE:WALL-OUTER,Layer 100 (Z = 20.2 mm): inner and outer perimeters
+15,H1,Normal layer: infill (layer 100),374510,375000,;TYPE:FILL; M204 S1000; G1 ... E... F1612,20% gyroid sparse infill; infill acceleration 1000 mm/s2
+16,H1,Support (inside cross-hole),475140,475158,;TYPE:SUPPORT; G1 X127.573 Y104.907 E0.0063 F3000,"Only support in H1: small support lines inside the horizontal cross-hole, layers 206-223 (Z 41.4-44.8 mm), 18.6 mm of filament = 0.06 g; F3000 = 50 mm/s support speed"
+17,H0,Support (from bed),170,482,;TYPE:SUPPORT; G1 ... E... F1200,"H0 for comparison: support starts on the bed in layer 0 under the horizontal stem; support in layers 0-260, 1568 mm of filament = 4.68 g (15.7%)"
+18,H1,Last layer (layer 249),510873,511513,;LAYER:249 ;Z:50; ;TYPE:WALL-INNER; ;TYPE:WALL-OUTER; ;TYPE:SKIN,Final layer at Z = 50.0 mm: walls and top skin of the stem end
+19,H1,End sequence,511514,511526,G1 E-0.8 F2100; G1 Z51.40 F720; G1 X0 Y200 F3600; G1 Z99.40 F720; G4; M104 S0; M140 S0; M107; M84,"Retract; lift; park head at X0 Y200; raise Z for part removal; wait; nozzle heater off; bed heater off; fan off; motors off"
+20,H1,File footer,511528,511532,; filament used [g] = 23.51,"Summary: 7882.62 mm / 23.51 g filament, cost 0.66, 1 h 58 min printing, 2 h 02 min incl. heating and homing"
