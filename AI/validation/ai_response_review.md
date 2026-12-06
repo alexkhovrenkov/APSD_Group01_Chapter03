@@ -94,3 +94,15 @@ H1, the identical orientation, has support markers in the G-code: 0.055 g (18.56
 | Still open in its answer | Whether FS4 reaches below the FS2 plane. From the geometry: FS2 is at z = 20 mm and the FS4 drill tip at z = 28.5 mm, so FS4 ends 8.5 mm above the stem root and the root section is solid. This was not supplied in the feedback; it was only answerable from the drawing with dimensions |
 | Context | The feedback message said "sliced and simulated" although only slicing and the preview had been done (revision log R012) |
 
+## 7. Mode II revised response (feedback iteration 1, 2026-12-06)
+
+| Item | Result |
+|---|---|
+| Orientation | Unchanged: one Y click (still AI-II, so no new run) |
+| Confidence | high → high |
+| Use of the feedback | All 3 corrections were taken up. The flange-tip direction is now correct (R10 tip → world −X, R25 end → +X), and the human check is corrected. It dropped the label-status doubt and the load-escalation gate, but still states the stem-root risk |
+| Prediction vs observation | It compared its facet prediction (FS3 crown band z 44.6–45.0, two segments of about 7.4 mm) with the observed support (z 41.4–44.8, 0.055 g) and called it a match. It checked the observed mass itself: 18.6 mm of filament ≈ 44.7 mm³ ≈ 0.055 g at 1.24 g/cm³, which is correct |
+| New content | The initial pose as the only orientation family that makes FS3 vertical. It is rejected: line contact on the R10 tip, with the centre of mass 3.7 mm outside it (correct: −9 − (−12.70) = 3.70 mm), and 671 mm² of overhang including FS1, U1 and FS4 |
+| Claims checked | Stem axis 25 mm from the +X edge of the footprint, correct; FS2 at z = 20.0 (layer 100), correct |
+| Remaining errors | none found |
+

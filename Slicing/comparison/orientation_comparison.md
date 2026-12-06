@@ -46,5 +46,5 @@ Reference baseline for differences: **H1** (feasible human run with the lowest m
 ## Recorded effort and human interventions
 
 - Mode I: measured minutes = NOT RECORDED; logged human interventions = 1
-- Mode II: measured minutes = NOT RECORDED; logged human interventions = 0
+- Mode II: measured minutes = NOT RECORDED; logged human interventions = 1
 - Common: measured minutes = NOT RECORDED; logged human interventions = 6
