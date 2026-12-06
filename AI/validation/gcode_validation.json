@@ -159,10 +159,12 @@
       "complete": true,
       "byte_identical_to": [
         "AI-II",
+        "FINAL",
         "H1"
       ],
       "same_program_body_as": [
         "AI-II",
+        "FINAL",
         "H1"
       ]
     },
@@ -320,10 +322,175 @@
       "complete": true,
       "byte_identical_to": [
         "AI-I",
+        "FINAL",
         "H1"
       ],
       "same_program_body_as": [
         "AI-I",
+        "FINAL",
+        "H1"
+      ]
+    },
+    {
+      "file": "Gcode/FINAL.gcode",
+      "run_id": "FINAL",
+      "sha256": "c8cef951e30bc5bd22c8c566d5a8eadec0f43aa643a6810c2012f7b7318b8c8b",
+      "body_sha256_no_comments": "a9e317629df79faf7578a84c65f6d62785d8ad36d8290328ef327f649739bb37",
+      "bytes": 14859413,
+      "lines": 511532,
+      "positioning_modes": {
+        "G90": 1
+      },
+      "extrusion_modes": {
+        "M83": 1
+      },
+      "final_extrusion_mode": "relative (M83)",
+      "g92_e_resets": 2,
+      "layer_count_header": 250,
+      "layer_count_extrusion_z": 250,
+      "first_layer_height_mm": 0.2,
+      "normal_layer_height_mm": 0.2,
+      "variable_layer_steps": [],
+      "max_extrusion_z_mm": 50.0,
+      "filament_net_e_mm": 7881.82,
+      "filament_deposited_mm": 7882.62,
+      "filament_footer_mm": 7882.62,
+      "net_e_vs_footer_rel_diff": 0.0001,
+      "filament_mass_net_e_g": 23.508,
+      "filament_mass_footer_g": 23.51,
+      "mass_inputs": {
+        "filament_diameter_mm": 1.75,
+        "density_g_cm3": 1.24,
+        "source": "Slicing/profile.csv"
+      },
+      "deposition_by_type_mm": {
+        "FILL": 3297.09,
+        "SKIN": 1870.92,
+        "WALL-INNER": 1761.93,
+        "WALL-OUTER": 906.05,
+        "UNTYPED (before first ;TYPE:)": 21.5,
+        "SUPPORT": 18.56,
+        "SKIRT": 6.57
+      },
+      "support_markers_present": true,
+      "support_filament_mm": 18.56,
+      "support_filament_g": 0.055,
+      "support_z_range_mm": [
+        41.4,
+        44.8
+      ],
+      "support_layers": 18,
+      "retractions": 1168,
+      "retracted_mm": 934.4,
+      "unretract_or_prime_mm": 933.6,
+      "nozzle_temps": [
+        0.0,
+        215.0
+      ],
+      "bed_temps": [
+        0.0,
+        60.0
+      ],
+      "temperature_commands": {
+        "M104": [
+          [
+            17,
+            215.0
+          ],
+          [
+            511522,
+            0.0
+          ]
+        ],
+        "M109": [
+          [
+            20,
+            215.0
+          ]
+        ],
+        "M140": [
+          [
+            18,
+            60.0
+          ],
+          [
+            511523,
+            0.0
+          ]
+        ],
+        "M190": [
+          [
+            19,
+            60.0
+          ]
+        ]
+      },
+      "fan_commands": [
+        [
+          29,
+          "M107",
+          null
+        ],
+        [
+          1137,
+          "M106",
+          255.0
+        ],
+        [
+          511524,
+          "M107",
+          null
+        ]
+      ],
+      "fan_command_count": 3,
+      "homing_lines": [
+        21
+      ],
+      "levelling_lines": [
+        22
+      ],
+      "first_extrusion_line": 42,
+      "last_extrusion_line": 511513,
+      "first_layer_bbox_xy_excl_skirt_mm": [
+        87.711,
+        80.211,
+        162.29,
+        129.789
+      ],
+      "part_bbox_mm": [
+        85.291,
+        77.791,
+        0.2,
+        164.709,
+        132.209,
+        50.0
+      ],
+      "startup_ok": true,
+      "end_sequence": {
+        "heaters_off": true,
+        "fan_off_after_print": true,
+        "motors_off": true
+      },
+      "slicer_time_normal_min": 118.63,
+      "slicer_time_total_incl_heating_min": 122.43,
+      "m73_initial_remaining_min": 122.0,
+      "time_authority": "slicer-reported (no independent time model implemented)",
+      "footer": {
+        "footer_filament_mm": "7882.62",
+        "footer_filament_g": "23.51",
+        "footer_cost": "0.66",
+        "footer_time_normal": "1h 58m 38s",
+        "footer_time_total": "2h 2m 26s"
+      },
+      "complete": true,
+      "byte_identical_to": [
+        "AI-I",
+        "AI-II",
+        "H1"
+      ],
+      "same_program_body_as": [
+        "AI-I",
+        "AI-II",
         "H1"
       ]
     },
@@ -636,11 +803,13 @@
       "complete": true,
       "byte_identical_to": [
         "AI-I",
-        "AI-II"
+        "AI-II",
+        "FINAL"
       ],
       "same_program_body_as": [
         "AI-I",
-        "AI-II"
+        "AI-II",
+        "FINAL"
       ]
     },
     {

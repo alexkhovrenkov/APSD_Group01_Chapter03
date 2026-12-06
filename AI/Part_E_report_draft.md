@@ -1,6 +1,6 @@
 # Part E – Generative AI for orientation optimisation (DRAFT)
 
-> **Draft status (2026-12-06).** The pipeline, gate G1, both AI sessions, both feedback iterations, G2 and the confirmation slices are complete, and their results are reported below. Still **[PENDING]**: the final selection (G4) with `Gcode/FINAL.gcode`, and the lessons learned. Do not replace these markers with expected results.
+> **Draft status (2026-12-06).** All experimental steps and gates G1–G4 are complete, and their results are reported below. Still open for the team: confirming the drafted lessons learned and the Q8/Q9 wording, and one Mode I G1 recording row in `approval_gates.csv` that needs a named approver.
 
 ## 1. Research objective and experimental design
 
@@ -140,7 +140,7 @@ The gates G1–G4 are tracked per mode in `AI/validation/approval_gates.csv`, an
 | G1 common | PASS 2026-12-06, Ezgi Kutlu and Alexei Khovrenkov. Onshape confirmed every dimension and the 75.00 mm flange height (the STL was kept). FS2 and U1 set to CRITICAL, NF1 to LOW. The rubric was approved |
 | G1 per mode, G2 | PASS, Mario and Julissa |
 | G3 | Sliced, exported (byte-identical to H1) and simulated to completion: 2:02:26, 7.88 m / 23.5 g, no motion or deposition problems visible (`Slicing/screenshots/AI-I/AI-I_6…9`). Feedback iterations archived. PASS, Julissa |
-| G4 | [PENDING] |
+| G4 | PASS 2026-12-06, Alexei Khovrenkov and Julissa. Final orientation: one Y click. `FINAL.gcode` was exported and simulated |
 
 **Human interventions and effort** (operator-reported, `effort_log.csv`):
 
@@ -167,7 +167,7 @@ The G1 verification time was not measured.
 | 3 (H2) | X / flange rim | 250 | 156.2 | 26.74 | 1.48 | 5 |
 | AI-I | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | 6 (= H1) |
 | AI-II | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | 6 (= H1) |
-| Final | [PENDING] | | | | | |
+| Final | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | 6 (= H1) |
 
 **Independent checks.** For H0–H2 the layer counts, masses and times were re-derived from the G-code, and all match the team table (`Slicing/comparison/crosscheck.csv`). The predicted bed-contact footprints fall inside the G-code first-layer extents, which confirms that the rotation convention matches Slicer Lab's. The geometric support proxy ranks the human runs in the same order as the measured support.
 
@@ -189,7 +189,26 @@ The G1 verification time was not measured.
 
 ## 7. Final orientation selection
 
-[PENDING – the decision, the approving member, and `Gcode/FINAL.gcode` regenerated and re-simulated.]
+**Decision (G4, 2026-12-06, approved by Alexei Khovrenkov and Julissa): one Y click.** The flange rear face NF1 is on the bed and the stem is vertical. This is the H1 orientation, which both AI modes reproduced independently.
+
+**Reasons:**
+
+- Least support of all candidates: 0.055 g, only inside the through hole FS3, where drilling removes it.
+- No support or bed contact on the critical surfaces FS1, FS2 and U1.
+- Largest and most stable bed contact: 2,638 mm², with the centre of mass 23.2 mm inside the contact polygon.
+- Shortest print time (122.4 min) and least material (23.51 g).
+- Highest quality score (6/10).
+
+**Accepted risk.** The layer interfaces cross the sharp stem root (FS1/FS2 corner, z = 20 mm). The assignment specifies no stem loads, so the risk is recorded in the process plan rather than traded for support on the critical surfaces. If loads are specified later, re-evaluate this choice, or add a root fillet in the design.
+
+**Post-processing** (from both AI revisions, checked by the team):
+
+1. Drill FS3 through at Ø4 to remove the support.
+2. Clear debris from the blind FS4 and ream it to Ø5 × 20 mm.
+3. Deburr the FS3/FS4 intersection.
+4. Gauge FS1 in the APSD-MILLING eye.
+
+**Final program.** `Gcode/FINAL.gcode` was exported from Slicer Lab with the accepted configuration and simulated to completion: 2:02:26, 7.88 m / 23.5 g, head parked and heaters off (`Slicing/screenshots/FINAL/`). It is byte-identical to `H1.gcode`, `AI-I.gcode` and `AI-II.gcode` (`analyze_gcode.py` → `byte_identical_to`), as expected from a deterministic slicer with identical input. No AI-edited G-code was produced or released.
 
 ## 8. Limitations and lessons learned
 
@@ -203,7 +222,14 @@ The G1 verification time was not measured.
 
 - The incognito chats left no raw transcript (deviation R009).
 
-Lessons learned: [PENDING – team].
+**Lessons learned** (*draft by the assistant, from the project records; the team should confirm or edit*):
+
+1. **Structured data made the AI's answer better founded, not different.** Both inputs gave the same orientation. The mesh data, however, let the AI resolve hidden features itself, while the drawing needed 8 human-supplied facts. For a simple prismatic part the drawing was enough to choose the orientation; for verification, the data was far better.
+2. **An AI that sounds confident still needs human checks.** Mode II stated "high" confidence and still had a sign error in the pose (the flange-tip direction). The geometric re-check at G2 caught it.
+3. **Archive before you touch anything.** Committing each response unedited before reviewing it gave a clean audit trail. Closing incognito chats without exporting them lost the raw transcripts (R009), so next time: screenshot first, close later.
+4. **Wording in prompts matters.** Our own feedback template said "simulated" before the simulation had been run (R012), and a conditional sentence in the payload was read as a contradiction. Both were assistant-side wording errors, so prompt text needs the same review as data.
+5. **Rubrics need a calibration pass.** Both scorers first scored Q3 as strength. A short check of the scores against the rubric wording fixed it. Independent scoring then gave near-identical results, which suggests the corrected rubric is usable.
+6. **Deterministic tools make duplicates provable.** Byte-identical G-code turned "the AI matched H1" from a claim into evidence. It also showed that, for this part, the AI did not improve on the best human orientation.
 
 ### Q8 – effect of input representation
 

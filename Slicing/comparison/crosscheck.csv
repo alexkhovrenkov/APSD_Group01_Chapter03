@@ -24,3 +24,8 @@ AI-II,total_g,23.5,23.51,0.06,MATCH
 AI-II,support_g,0.055,0.055,0.01,MATCH
 AI-II,time_min,122.0,122.43,1.0,MATCH
 AI-II,predicted bed-contact bbox inside G-code first-layer bbox,"[[87.501, 80.001], [162.5, 129.999]]","[87.711, 80.211, 162.29, 129.789]",0.3 mm inset + 0.5 mm,CONSISTENT
+FINAL,layers,250.0,250,0,MATCH
+FINAL,total_g,23.5,23.51,0.06,MATCH
+FINAL,support_g,0.055,0.055,0.01,MATCH
+FINAL,time_min,122.0,122.43,1.0,MATCH
+FINAL,predicted bed-contact bbox inside G-code first-layer bbox,"[[87.501, 80.001], [162.5, 129.999]]","[87.711, 80.211, 162.29, 129.789]",0.3 mm inset + 0.5 mm,CONSISTENT

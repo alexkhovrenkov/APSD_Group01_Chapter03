@@ -6,7 +6,7 @@ This folder holds the computational and experimental infrastructure for Part E (
 - the two isolated AI experiment packages;
 - the human-in-the-loop records.
 
-**Experimental status (2026-12-06):**
+**Experimental status (2026-12-06): complete.**
 
 - G1 passed.
 - Mode I and Mode II sessions and one feedback iteration each are done (Claude Opus 5.5, High). Both recommend one Y click, which is geometrically equivalent to H1.
@@ -14,7 +14,8 @@ This folder holds the computational and experimental infrastructure for Part E (
 - The one-Y-click program was simulated to completion (screenshots in `Slicing/screenshots/AI-I/`).
 - G3 passed (Julissa).
 - Quality scores: H1 = AI-I = AI-II 6/10, H2 5, H0 4 (Julissa and Alexei Khovrenkov).
-- Still PENDING: G4 (final selection, `Gcode/FINAL.gcode`).
+- G4 passed (Alexei Khovrenkov and Julissa): final orientation one Y click; `Gcode/FINAL.gcode` is byte-identical to H1.
+- Open: one Mode I G1 recording row needs a named approver; the team still has to confirm the lessons learned and the Q8/Q9 wording.
 
 The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `Part_E_report_draft.md`.
 

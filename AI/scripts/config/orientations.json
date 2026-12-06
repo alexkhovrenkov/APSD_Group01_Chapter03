@@ -57,6 +57,18 @@
       ],
       "slicer_lab_clicks": "Y",
       "definition_source": "AI/prompts_and_outputs/Mode_II/initial_response.md (primary_candidate.rotation_sequence)"
+    },
+    {
+      "run_id": "FINAL",
+      "source": "FINAL",
+      "rotation": [
+        [
+          "y",
+          90
+        ]
+      ],
+      "slicer_lab_clicks": "Y",
+      "definition_source": "G4 approval 2026-12-06 (Alexei Khovrenkov and Julissa); AI/revision_log.csv R018"
     }
   ]
 }
