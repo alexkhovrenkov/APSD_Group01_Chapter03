@@ -4,7 +4,7 @@
 
 | Field | Value |
 |---|---|
-| Model and version (must equal initial) | Claude Opus 5.5, effort High (same as the initial session) |
+| Model name and version (must equal initial) | Claude Opus 5.5, effort High (same as the initial session) |
 | Date/time | 2026-12-06, 14:12–14:14 (operator) |
 | Operator | Julissa |
 | Session | New incognito chat (the initial chat was closed); conversation replayed in one message |

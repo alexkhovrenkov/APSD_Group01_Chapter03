@@ -1,4 +1,4 @@
-# pytest run 2026-12-06T14:16:48  commit 96612e4e80e0e6a054e54fd3ef7951eae1c0d264  dirty=True
+# pytest run 2026-12-06T14:17:45  commit 895567fdae362dd1bac48b9720531207f15a4cbc  dirty=True
 # python 3.13.12
 ============================= test session starts ==============================
 platform darwin -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/julissabarahona/Desktop/APSD_CH_3/APSD_Group01_Chapter03/.venv/bin/python
@@ -53,7 +53,7 @@ AI/scripts/tests/test_pipeline_outputs.py::test_mirror_candidate_detected PASSED
 AI/scripts/tests/test_pipeline_outputs.py::test_mode_II_payload_isolated PASSED [ 56%]
 AI/scripts/tests/test_pipeline_outputs.py::test_mode_I_package_isolated PASSED [ 57%]
 AI/scripts/tests/test_pipeline_outputs.py::test_mode_II_prompt_isolated PASSED [ 58%]
-AI/scripts/tests/test_pipeline_outputs.py::test_no_fabricated_ai_output FAILED [ 59%]
+AI/scripts/tests/test_pipeline_outputs.py::test_no_fabricated_ai_output PASSED [ 59%]
 AI/scripts/tests/test_profile.py::test_repository_profile_complete PASSED [ 60%]
 AI/scripts/tests/test_profile.py::test_missing_file_reported PASSED      [ 62%]
 AI/scripts/tests/test_profile.py::test_missing_support_angle_is_not_guessed PASSED [ 63%]
@@ -88,19 +88,4 @@ AI/scripts/tests/test_session_packets.py::test_draft_marker_follows_g1_status PA
 AI/scripts/tests/test_session_packets.py::test_committed_packets_match_sources PASSED [ 98%]
 AI/scripts/tests/test_session_packets.py::test_feedback_replay_is_faithful_and_isolated PASSED [100%]
 
-=================================== FAILURES ===================================
-_________________________ test_no_fabricated_ai_output _________________________
-
-    def test_no_fabricated_ai_output():
-        for m in ("Mode_I", "Mode_II"):
-            for f in ("initial_response.md", "revised_response.md"):
-                txt = open(os.path.join(pj.PROMPTS_DIR, m, f)).read()
-                if "STATUS: PENDING" not in txt:
->                   assert "Model name and version" in txt and "PENDING" not in txt.split("Verbatim response")[0], f
-E                   AssertionError: revised_response.md
-E                   assert ('Model name and version' in '# Mode I – revised AI response (after feedback iteration 1)\n\n**STATUS: ARCHIVED.** Response pasted by the operator; the verbatim section below is unedited. The orientation is unchanged (one "Y" click), so no new revision ID or new slicing run is needed.\n\n| Field | Value |\n|---|---|\n| Model and version (must equal initial) | Claude Opus 5.5, effort High (same as the initial session) |\n| Date/time | 2026-12-06, 14:12–14:14 (operator) |\n| Operator | Julissa |\n| Session | New incognito chat (the initial chat was closed); conversation replayed in one message |\n| Feedback prompt sent | session_packets/Mode_I/feedback_message.txt at commit d09f939, SHA-256 470b60a7e17cd787b543561565414fcbd59356645460f812436e37931a80858e, with the same attachment STEPPE_isometric_labelled.png |\n| Revision ID | none (orientation unchanged; still AI-I = one Y click) |\n| Raw export / screenshot | TO ADD (screenshots under Mode_I/raw/) |\n\n## Verbatim response\n\n# Revised orientation for APSD-STEPPE: one "Y" click, unchanged\n\n**I am keeping one "Y" click.** NF1 goes on the bed and the stem points straight up. The slicer confirmed this as close to the support minimum: 0.055 g of support, all ...** Bending or pull-out of the stem puts tension across layers there, which is FDM\'s weakest direction. The likely failure is a clean break at the FS2 plane.\n- **Axial compression** onto FS2 is not a concern.\n- **Cooling.** The small stem layers print quickly under 100 % fan, which may further reduce bonding across layers.\n- **Possible hollow root.** If FS4 reaches below the FS2 plane, the root section is annular, which reduces its bending strength.\n- **Boss/flange junction.** This interface is less critical, and the R2 fillet now helps.\n\nSince the loads are unspecified, I can only flag the risk, not accept or reject it. Possible mitigations, all outside the fixed print setup:\n- a root fillet, with a matching chamfer on the APSD-MILLING eye so FS2 still seats;\n- a design-side load check;\n- a bend test on a sacrificial print.\n\n**10. Uncertainties and checks**\n\nThese are listed in the JSON. The priorities are:\n- the load case for the stem root;\n- the FS2 height compared with the depth of FS4;\n- the first layer at the flange tip;\n- the FS3 → FS4 → FS3 drilling order, with debris clearing;\n- measuring FS1 and test-fitting it in APSD-MILLING, with FS2 seated flush.\n')
-
-AI/scripts/tests/test_pipeline_outputs.py:135: AssertionError
-=========================== short test summary info ============================
-FAILED AI/scripts/tests/test_pipeline_outputs.py::test_no_fabricated_ai_output
-======================== 1 failed, 81 passed in 23.36s =========================
+============================= 82 passed in 23.53s ==============================

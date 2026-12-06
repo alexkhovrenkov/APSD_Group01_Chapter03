@@ -4,7 +4,7 @@
 
 | Field | Value |
 |---|---|
-| Model and version (must equal initial) | PENDING |
+| Model name and version (must equal initial) | PENDING |
 | Date/time | PENDING |
 | Feedback prompt sent | Mode_II/feedback_prompt.md (commit PENDING) |
 | Revision ID | PENDING |
