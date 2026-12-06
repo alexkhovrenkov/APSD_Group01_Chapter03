@@ -147,7 +147,7 @@ The gates G1–G4 are tracked per mode in `AI/validation/approval_gates.csv`, an
 | | Mode I | Mode II |
 |---|---|---|
 | Session time | 2 + 2 min | 4 + 4 min |
-| Facts supplied in feedback | 8 (all were hidden geometry) | 1 correction + 2 clarifications |
+| Facts supplied in feedback | 8 (CAD geometry, pose/size, and a note that loads are unspecified) | 1 correction + 2 clarifications |
 
 The G1 verification time was not measured.
 
@@ -171,7 +171,7 @@ The G1 verification time was not measured.
 
 **Independent checks.** For H0–H2 the layer counts, masses and times were re-derived from the G-code, and all match the team table (`Slicing/comparison/crosscheck.csv`). The predicted bed-contact footprints fall inside the G-code first-layer extents, which confirms that the rotation convention matches Slicer Lab's. The geometric support proxy ranks the human runs in the same order as the measured support.
 
-**Quality scores** (rubric approved at G1; scored independently by Julissa and Alexei Khovrenkov on 2026-12-06; `AI/validation/quality_scores.csv`, `quality_scoring_worksheet.md`):
+**Quality scores** (rubric approved at G1; scored by Julissa and Alexei Khovrenkov on 2026-12-06; `AI/validation/quality_scores.csv`, `quality_scoring_worksheet.md`):
 
 | Run | Q1 bed | Q2 support access | Q3 FS1/FS2/U1 | Q4 holes | Q5 strength | Total /10 |
 |---|---|---|---|---|---|---|
@@ -179,7 +179,8 @@ The G1 verification time was not measured.
 | H1 = AI-I = AI-II | 2 | 1 | 2 | 1 | 0 | **6** |
 | H2 | 1 | 0 | 1 | 1 | 2 | 5 |
 
-- In the first pass both scorers scored Q3 as strength, mirroring Q5. After the mismatch with the rubric wording was pointed out, they corrected it.
+- **Q3 was corrected after the first pass, and this changed the ranking.** First-pass totals were H0 5, H1 4 and H2 6/5 (Julissa/Alexei), so H1 was lowest. The assistant pointed out that Q3 did not match the rubric wording and stated which values the wording implied (H1: 2; H0 and H2: 1 or 0). The scorers confirmed a mix-up and gave H0 1, H1 2, H2 1. The corrected Q3 values are therefore not independent of the assistant.
+- The assistant's scoring guide also said beforehand that H1 would probably do well except on Q5, so the scores should be read as guided judgement, not blind scoring.
 - Their only disagreement was H2 Q3 (2 vs 1) in the first pass; they agreed on 1.
 - AI-I and AI-II were not scored separately, because their G-code is identical to H1's.
 - In `Slicing/comparison/support_vs_quality.png`, H1 = AI-I = AI-II has both the least support and the highest score, so no other run beats it on both axes.
@@ -199,9 +200,9 @@ The G1 verification time was not measured.
 - Shortest print time (122.4 min) and least material (23.51 g).
 - Highest quality score (6/10).
 
-**Accepted risk.** The layer interfaces cross the sharp stem root (FS1/FS2 corner, z = 20 mm). The assignment specifies no stem loads, so the risk is recorded in the process plan rather than traded for support on the critical surfaces. If loads are specified later, re-evaluate this choice, or add a root fillet in the design.
+**Known risk.** The layer interfaces cross the sharp stem root (FS1/FS2 corner, z = 20 mm). The assignment specifies no stem loads, so the risk is recorded here rather than traded for support on the critical surfaces. If loads are specified later, re-evaluate this choice, or add a root fillet in the design.
 
-**Post-processing** (from both AI revisions, checked by the team):
+**Suggested post-processing** (from the AI revisions; not yet reviewed by the team):
 
 1. Drill FS3 through at Ø4 to remove the support.
 2. Clear debris from the blind FS4 and ream it to Ø5 × 20 mm.
@@ -224,11 +225,11 @@ The G1 verification time was not measured.
 
 **Lessons learned** (*draft by the assistant, from the project records; the team should confirm or edit*):
 
-1. **Structured data made the AI's answer better founded, not different.** Both inputs gave the same orientation. The mesh data, however, let the AI resolve hidden features itself, while the drawing needed 8 human-supplied facts. For a simple prismatic part the drawing was enough to choose the orientation; for verification, the data was far better.
+1. **Structured data made the AI's answer better founded, not different.** Both inputs gave the same orientation. The mesh data, however, let the AI resolve hidden features itself, while in the drawing mode those features stayed unknown until humans supplied them. For a simple prismatic part the drawing was enough to choose the orientation; for verification, the data was far better.
 2. **An AI that sounds confident still needs human checks.** Mode II stated "high" confidence and still had a sign error in the pose (the flange-tip direction). The geometric re-check at G2 caught it.
 3. **Archive before you touch anything.** Committing each response unedited before reviewing it gave a clean audit trail. Closing incognito chats without exporting them lost the raw transcripts (R009), so next time: screenshot first, close later.
 4. **Wording in prompts matters.** Our own feedback template said "simulated" before the simulation had been run (R012), and a conditional sentence in the payload was read as a contradiction. Both were assistant-side wording errors, so prompt text needs the same review as data.
-5. **Rubrics need a calibration pass.** Both scorers first scored Q3 as strength. A short check of the scores against the rubric wording fixed it. Independent scoring then gave near-identical results, which suggests the corrected rubric is usable.
+5. **Rubrics need a calibration pass.** Q3 was mixed up in the first pass (its values mirrored Q5, strength). A short check of the scores against the rubric wording fixed it. The correction moved H1 from the lowest to the highest total, so the ranking is sensitive to how one criterion is read. Next time, agree on the meaning of each criterion before scoring.
 6. **Deterministic tools make duplicates provable.** Byte-identical G-code turned "the AI matched H1" from a claim into evidence. It also showed that, for this part, the AI did not improve on the best human orientation.
 
 ### Q8 – effect of input representation
@@ -251,9 +252,9 @@ The G1 verification time was not measured.
   3. Mode I's open question about FS4 reaching the stem root. Resolved from the geometry: FS2 at z = 20 mm, FS4 tip at z = 28.5 mm.
   4. A pipeline weakness that Mode II exposed: the conditional label-status sentence in the payload.
 - **Human effort and outcome.**
-  - Mode I needed 8 supplied facts to reach the evidence level that Mode II had from the start. Its confidence rose from medium to high.
+  - Mode I was given 8 facts plus its slicer results; its confidence rose from medium to high. Mode II already had most of the geometry in its payload.
   - Mode II needed one correction.
-  - The total session time was small for both (4 and 8 min). The human checking (G1, G2, review) dominated the effort.
+  - The total session time was small for both (4 and 8 min). The time spent on human checking (G1, G2, review) was not measured, so total effort cannot be compared.
   - Final outcome per mode: the same orientation as H1.
 
 ### Q9 – recommendation
