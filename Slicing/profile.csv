@@ -71,5 +71,5 @@ Machine limits,Jerk X / Y / Z / E,8 / 8 / 0.4 / 4.5,mm/s,Firmware limits (not ch
 G-code,Explain G-code with comments,on,,Makes G-code annotation (Q7) easier
 Positioning,Scale,100,%,Verified: 50.0 x 50.0 x 75.0 mm; 46.69 cm3; 26124 triangles
 Positioning,CAD axes,STL exported Z-up from Onshape (Y-up option off),,
-Positioning,Rotation / build direction,per run (H0: none; H1 and H2: see orientation_runs.csv),,
+Positioning,Rotation / build direction,H0: none; H1 / AI-I / AI-II / FINAL: 90° about Y; H2: 90° about X,,FINAL approved at G4 on 2026-12-06; see orientation_runs.csv
 Positioning,Move X / Move Y,0 / 0,mm,Part centred on bed
