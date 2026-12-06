@@ -1,6 +1,6 @@
 # Part E – Generative AI for orientation optimisation (DRAFT)
 
-> **Draft status (2026-12-04).** The computational pipeline is complete. It has been tested and run on the repository data. The AI sessions, Slicer Lab runs of AI candidates, human gates and final selection have **not** been carried out. Every finding that depends on them is marked **[PENDING]**. Do not replace these markers with expected results.
+> **Draft status (2026-12-06).** The pipeline, gate G1, both AI sessions, both feedback iterations, G2 and the confirmation slices are complete, and their results are reported below. Still **[PENDING]**: the Simulate step for the AI runs (G3), the team's quality scores, the final selection (G4) with `Gcode/FINAL.gcode`, and the lessons learned. Do not replace these markers with expected results.
 
 ## 1. Research objective and experimental design
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ## 2. AI engine and controlled conditions
 
-- **Engine:** [PENDING – provider, model and version string, dates; `AI/prompts_and_outputs/session_log.md`].
+- **Engine:** Anthropic Claude Opus 5.5, effort setting High, in both modes. Sessions on 2026-12-06, operated by Julissa (`AI/prompts_and_outputs/session_log.md`). Each session was a separate incognito chat, so no memory or project files were available. The assistant that built the pipeline (Claude Code) is the same model family. It did not take part in the sessions; it only prepared the frozen packets beforehand and reviewed the archived answers afterwards.
 - **Same in both modes:**
   - the frozen common brief (`AI/prompts_and_outputs/common_task_brief.md`): printer/material profile from `Slicing/profile.csv`, support ON with 55° measured from vertical, coordinate convention, functional-surface labels FS1–FS4/U1/NF1, acceptance criteria and output schema;
   - the model and version;
@@ -67,12 +67,22 @@ flowchart LR
 - strength risks;
 - uncertainties and checks.
 
-**Findings:**
+**Findings** (review in `AI/validation/ai_response_review.md`, §1–3 and §6):
 
-- [PENDING] Initial response (`Mode_I/initial_response.md`).
-- [PENDING] Corrections at G1/G2.
-- [PENDING] AI-I slicing result.
-- [PENDING] Feedback iteration and revision.
+- **Initial response** (`Mode_I/initial_response.md`, archived unedited in commit `c152c27`):
+  - one Y click: NF1 on the bed, stem up;
+  - confidence medium;
+  - the axis mapping was correct, including the flange tip going to world −X.
+- **What it could not resolve from the drawing:** whether the holes are through or blind and whether they intersect, the FS4 depth, the stem-root fillet, the flatness of the rear face, and the boss/flange blend. It listed all of these as uncertainties and turned the related support into *conditional* items rather than inventing geometry.
+- **Error:** it offered a counterbore as one reading of the stem-end ring, which is actually the 4 mm × 45° outer chamfer.
+- **Support prediction:** "possibly a small support column inside FS3". This is correct (see §6).
+- **G1/G2:** approved by Mario and Julissa. At G2 the candidate is *geometrically equivalent to H1*, so it is not a new experiment.
+- **AI-I slicing:** `Gcode/AI-I.gcode` is byte-identical to `H1.gcode`: 250 layers, 122.4 min, 23.51 g, 0.055 g support inside FS3 only.
+- **Feedback iteration** (14:12–14:14):
+  - We supplied 8 geometric facts from CAD and the slicer results. The original incognito chat had been closed, so the conversation was replayed in a new chat.
+  - The orientation was kept; confidence went to high.
+  - It added a drilling order (FS3 → FS4 → FS3) to clear support debris from the blind FS4.
+  - One question stayed open: whether FS4 reaches the stem root. It does not; it ends 8.5 mm above it.
 
 ## 4. Mode II – geometry extraction pipeline and findings
 
@@ -96,12 +106,21 @@ flowchart LR
 
 **Payload.** `mode_II_input.json`, 22.6 kB. It aggregates the 26,124 facets into groups; the full facet data is kept in `facets.csv`. Units, frame, IDs and limitations are included (`AI/geometry_payload/`).
 
-**Findings:**
+**Findings** (review §1–3 and §7):
 
-- [PENDING] Initial response.
-- [PENDING] Corrections.
-- [PENDING] AI-II result; duplicate check against H0–H2 (`analyze_orientations.py` → `duplicate_status`).
-- [PENDING] Feedback iteration.
+- **Initial response:**
+  - one Y click: S001/NF1 on the bed, stem up;
+  - confidence high.
+- **Hidden features:** it resolved every item Mode I had to leave open. FS3 is a through hole crossing FS4; FS4 is a 20 mm blind hole with a 118° drill point; the stem root has no fillet (S003 is a full annulus); the blends are R2/R1 by area. Its reconstructed volume (≈46.7 cm³) matches the mesh.
+- **Support prediction:** it quantified the FS3 crown band (z 44.6–45.0 mm, two segments of about 7.4 mm) and named the S014 drill-point support for the stem-end-down alternative. Both are correct.
+- **Error:** it labelled the flange tip as part +Z, so it stated that the tip points to world +X after the rotation. The correct direction is −X. This affects only the footprint description; support, contact and layers are unchanged.
+- **It also flagged a weakness in our payload wording:** the label-status limitation sentence is conditional, and the AI read it as contradicting the VERIFIED status.
+- **G1/G2:** approved by Mario and Julissa. The candidate is *geometrically equivalent to H1 and AI-I*.
+- **AI-II slicing:** byte-identical to H1 and AI-I.
+- **Feedback iteration** (14:19–14:23):
+  - It corrected the tip direction and compared its facet prediction with the observed support (a match).
+  - It checked the observed mass itself: 18.6 mm of filament ≈ 0.055 g.
+  - It added the initial pose as the only family with FS3 vertical, and rejected it (line contact with the centre of mass 3.7 mm outside it, plus 671 mm² of overhang including FS1, U1 and FS4).
 
 ## 5. Human-in-the-loop verification
 
@@ -114,7 +133,28 @@ The gates G1–G4 are tracked per mode in `AI/validation/approval_gates.csv`, an
 3. The drawing's title block says inches, while the values are in mm.
 4. The functional-surface labels were proposed by the assistant and need verification in Onshape.
 
-Gate outcomes, approving members, intervention counts and times: [PENDING – `approval_gates.csv`, `effort_log.csv`].
+**Gate outcomes** (`AI/validation/approval_gates.csv`):
+
+| Gate | Outcome |
+|---|---|
+| G1 common | PASS 2026-12-06, Ezgi Kutlu and Alexei Khovrenkov. Onshape confirmed every dimension and the 75.00 mm flange height (the STL was kept). FS2 and U1 set to CRITICAL, NF1 to LOW. The rubric was approved |
+| G1 per mode, G2 | PASS, Mario and Julissa |
+| G3 | Slicing and export done; Simulate step [PENDING]; feedback iterations archived, sign-off [PENDING] |
+| G4 | [PENDING] |
+
+**Human interventions and effort** (operator-reported, `effort_log.csv`):
+
+| | Mode I | Mode II |
+|---|---|---|
+| Session time | 2 + 2 min | 4 + 4 min |
+| Facts supplied in feedback | 8 (all were hidden geometry) | 1 correction + 2 clarifications |
+
+The G1 verification time was not measured.
+
+**Deviations** (`AI/revision_log.csv`):
+
+- R009: the incognito chats were closed, so there is no raw export, and the feedback was replayed in a new chat.
+- R012: the Mode I feedback said "sliced and simulated" before the Simulate step had been run. The Mode II wording was corrected before sending.
 
 ## 6. Quantitative comparison
 
@@ -125,15 +165,15 @@ Gate outcomes, approving members, intervention counts and times: [PENDING – `a
 | 1 (H0) | none / arm tip | 375 | 184.3 | 29.85 | 4.68 | [PENDING] |
 | 2 (H1) | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | [PENDING] |
 | 3 (H2) | X / flange rim | 250 | 156.2 | 26.74 | 1.48 | [PENDING] |
-| AI-I | [PENDING] | | | | | |
-| AI-II | [PENDING] | | | | | |
+| AI-I | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | [PENDING] |
+| AI-II | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | [PENDING] |
 | Final | [PENDING] | | | | | |
 
 **Independent checks.** For H0–H2 the layer counts, masses and times were re-derived from the G-code, and all match the team table (`Slicing/comparison/crosscheck.csv`). The predicted bed-contact footprints fall inside the G-code first-layer extents, which confirms that the rotation convention matches Slicer Lab's. The geometric support proxy ranks the human runs in the same order as the measured support.
 
 **Quality scores.** `AI/validation/quality_rubric.md` is a PROPOSED rubric that awaits team approval. The Pareto plot (`support_vs_quality.png`) is generated only when approved scores exist [PENDING].
 
-**Differences.** These are computed against the feasible human run with the lowest support, H1: [PENDING].
+**Differences against H1** (the feasible human run with the lowest support): **zero** for both AI modes. Their G-code is byte-identical to H1's (`analyze_gcode.py` → `byte_identical_to`), so time, material, support and layers are the same. Against H0 and H2, the AI orientation saves 4.62 g and 1.43 g of support and 61.9 and 33.8 min of print time.
 
 ## 7. Final orientation selection
 
@@ -149,22 +189,49 @@ Gate outcomes, approving members, intervention counts and times: [PENDING – `a
 - Slicer Lab has no automation interface, so runs are manual.
 - The functional-surface roles are partly assumed (FS2, U1).
 
-Lessons learned: [PENDING].
+- The incognito chats left no raw transcript (deviation R009).
+
+Lessons learned: [PENDING – team].
 
 ### Q8 – effect of input representation
 
-The answers to these questions are [PENDING]. Each must cite the response files, the G1/G2 records, the slicer evidence and the measured effort:
+*Draft based on the evidence. The team should check the wording.*
 
-- feature-recognition accuracy;
-- reproducibility of the rotation;
-- reliability of the support/quality predictions;
-- at least two concrete errors or limitations, with the evidence that resolved them;
-- human corrections, time spent and final outcome per mode.
+- **Same decision, different grounds.** Both representations led to the same orientation (one Y click), and that orientation equals the best human baseline H1. The representation changed *how well-founded* the answer was, not *which* orientation was chosen.
+- **Feature recognition.**
+  - Mode II identified all 16 surface groups correctly, including the hidden features, and verified them with area arithmetic.
+  - Mode I identified the visible features and labels correctly, but could only list the hidden ones as uncertain. It made one misreading (a possible counterbore).
+- **Reproducibility of the rotation.** Both gave an exact, reproducible click sequence. `analyze_orientations.py` reproduced both, and the slicer output equals H1 byte for byte. Mode II added numeric pose checks (size, centre-of-mass margin), but one of them was wrong: the tip direction.
+- **Reliability of predictions.**
+  - Both predicted support only in FS3, which is correct.
+  - Mode II also predicted its height band, which matches the G-code support z-range.
+  - Mode I hedged with conditional support regions that do not exist.
+  - Neither predicted dimensional accuracy. Both said so.
+- **Concrete errors and how they were resolved:**
+  1. Mode II's flange-tip direction (+X instead of −X). Resolved with the payload frame definition and R_y(90°); corrected by the AI in iteration 1.
+  2. Mode I's counterbore reading. Resolved with the CAD chamfer (S013).
+  3. Mode I's open question about FS4 reaching the stem root. Resolved from the geometry: FS2 at z = 20 mm, FS4 tip at z = 28.5 mm.
+  4. A pipeline weakness that Mode II exposed: the conditional label-status sentence in the payload.
+- **Human effort and outcome.**
+  - Mode I needed 8 supplied facts to reach the evidence level that Mode II had from the start. Its confidence rose from medium to high.
+  - Mode II needed one correction.
+  - The total session time was small for both (4 and 8 min). The human checking (G1, G2, review) dominated the effort.
+  - Final outcome per mode: the same orientation as H1.
 
 ### Q9 – recommendation
 
-[PENDING]
+*Draft. The recommendation becomes final only at G4 (team approval and `FINAL.gcode`).*
 
-- Which orientation is recommended, and why?
-- Did AI improve on H1? AI is not assumed to be better.
-- What are the trade-offs between support, quality, strength and time? Use the charts in `Slicing/comparison/`.
+**Candidate for G4: one Y click** (flange rear face NF1 on the bed, stem vertical). This is H1 = AI-I = AI-II.
+
+- **Support:** 0.055 g, the lowest of all runs, and only inside the through hole FS3, where drilling removes it.
+- **Functional surfaces:** no support or bed contact on FS1, FS2 or U1.
+- **Time and material:** the shortest print time (122.4 min) and the least material (23.51 g).
+
+**Did AI improve on H1? No.** Both modes reproduced H1 independently; neither found a better orientation. The AI's added value was in the analysis:
+
+- a post-processing order for FS3/FS4;
+- an explicit argument that the FS3 support cannot be avoided without moving support onto FS1 and U1;
+- a flag for the strength risk at the sharp stem root.
+
+**Trade-off.** The layers run perpendicular to the stem, so bending or pull-out at the sharp FS1/FS2 corner (z = 20 mm) is carried by interlayer bonds. Avoiding this would need the stem horizontal (H2-type), which costs about 27× the support (1.48 g), support on FS1/U1/FS4, and 33.8 min more. Without specified loads, the support-first objective favours the Y orientation. Quality scores [PENDING – team, `quality_scores.csv`].

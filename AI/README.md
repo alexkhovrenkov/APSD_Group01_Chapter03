@@ -6,13 +6,14 @@ This folder holds the computational and experimental infrastructure for Part E (
 - the two isolated AI experiment packages;
 - the human-in-the-loop records.
 
-**Experimental status (2026-12-04):**
+**Experimental status (2026-12-06):**
 
-- No Mode I or Mode II AI session has been run yet.
-- No AI candidate has been sliced.
-- No human gate has been passed.
+- G1 passed.
+- Mode I and Mode II sessions and one feedback iteration each are done (Claude Opus 5.5, High). Both recommend one Y click, which is geometrically equivalent to H1.
+- Confirmation slices `Gcode/AI-I.gcode` and `AI-II.gcode` are byte-identical to `H1.gcode`.
+- Still PENDING: the Simulate step for the AI runs, the team's quality scores, and G4 (final selection, `Gcode/FINAL.gcode`).
 
-Every file that needs one of these inputs is marked **PENDING**.
+The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `Part_E_report_draft.md`.
 
 ## Layout
 
