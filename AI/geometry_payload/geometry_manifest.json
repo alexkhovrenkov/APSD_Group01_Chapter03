@@ -775,7 +775,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
+      "label_status": "VERIFIED"
     },
     {
       "label": "FS2",
@@ -787,7 +787,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
+      "label_status": "VERIFIED"
     },
     {
       "label": "FS3",
@@ -799,7 +799,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
+      "label_status": "VERIFIED"
     },
     {
       "label": "FS4",
@@ -811,7 +811,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
+      "label_status": "VERIFIED"
     },
     {
       "label": "U1",
@@ -823,7 +823,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
+      "label_status": "VERIFIED"
     },
     {
       "label": "NF1",
@@ -835,7 +835,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
+      "label_status": "VERIFIED"
     }
   ],
   "candidate_bed_contact": {

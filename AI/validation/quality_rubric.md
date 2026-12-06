@@ -1,6 +1,6 @@
 # Predicted-quality rubric for APSD-STEPPE orientations
 
-**Status: PROPOSED by Claude Code (assistant) on 2026-12-04. The team has NOT approved it yet.**
+**Status: APPROVED by the team on 2026-12-06 (Ezgi Kutlu and Alexei Khovrenkov). Proposed by Claude Code (assistant) on 2026-12-04.**
 I found no quality-scoring method in the repository or in the exercise book. Book §3.7.4 / Table 3.3 asks for a "Score" column and Q9 asks for "predicted quality", but neither defines how to score. Until a team member approves this rubric (set `rubric_status` = `APPROVED` in `quality_scores.csv`, and record the approval in `approval_gates.csv`), `compare_orientations.py` reports every score as PENDING and does not draw the support-vs-quality plot.
 
 ## Scoring rules
@@ -25,6 +25,6 @@ Q5 has a known trade-off with Q3: a vertical stem gives a round FS1 contour but 
 
 | Field | Value |
 |---|---|
-| Approved by | PENDING |
-| Date | PENDING |
-| Changes made before approval | 2026-12-06: U1 added to Q3 after it was verified CRITICAL in Onshape (assistant edit, still needs team approval) |
+| Approved by | Ezgi Kutlu and Alexei Khovrenkov |
+| Date | 2026-12-06 |
+| Changes made before approval | 2026-12-06: U1 added to Q3 after it was verified CRITICAL in Onshape (approved with the rubric) |

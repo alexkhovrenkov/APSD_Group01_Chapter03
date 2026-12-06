@@ -1,6 +1,6 @@
 # Gate G1 checklist (before any AI session)
 
-**Status: IN PROGRESS (2026-12-06): sections A and B done, except the drawing leader lines and the Slicer Lab pose. Section C open.** A team member works through this list in Onshape (`CAD/Onshape_link.txt`) and records the result. No AI session may start until every item is ticked or a documented decision is recorded against it.
+**Status: PASSED 2026-12-06 (Ezgi Kutlu and Alexei Khovrenkov).** A team member works through this list in Onshape (`CAD/Onshape_link.txt`) and records the result. No AI session may start until every item is ticked or a documented decision is recorded against it.
 
 Most measurements use Onshape's **Measure** tool (select two faces or an edge). All values are in mm. "Our value" is what the pipeline extracted from `Mesh/validated.stl`.
 
@@ -17,7 +17,7 @@ For each label, check two things: (a) it is the right surface, and (b) the role 
 | ☑ | U1 | Ø39 boss outer cylinder | Ø39.0 | Does anything touch it in the assembly? | Currently UNKNOWN. Set CRITICAL / LOW |
 | ☑ | NF1 | Flange rear face | plane x = 0, 2,638 mm² | Does anything mate with it? | Assumed LOW (no mating function) |
 
-Also check the leader lines on the labelled drawing for Mode I (`AI/prompts_and_outputs/Mode_I/drawing_input/STEPPE_isometric_labelled.png`): each label must point at the correct surface. ☐
+Also check the leader lines on the labelled drawing for Mode I (`AI/prompts_and_outputs/Mode_I/drawing_input/STEPPE_isometric_labelled.png`): each label must point at the correct surface. ☑
 
 ## B. Units, frame and dimensional discrepancies
 
@@ -27,15 +27,17 @@ Also check the leader lines on the labelled drawing for Mode I (`AI/prompts_and_
 | ☑ | Flange height: STL and team drawing give **75.00**, instructor reference drawing gives **75.83** | Which one is the design intent? If the CAD is wrong, the STL must be re-exported **before** the AI sessions, and Parts A–D are affected |
 | ☑ | Cross-hole axis **7.01 mm** from the stem end (section A-A), while the "4" in the side view matches the 4 mm × 45° chamfer | Confirm 7.01 is intended |
 | ☑ | Title block of `CAD/STEPPE_drawing.pdf` says "inches" although all values are mm | Note as a drawing error (does not change the STL), or fix the drawing |
-| ☐ | Brief's starting pose matches the slicer: stem along X, stem end towards −X, flange tip down (−Z) | Load `Mesh/validated.stl` in Slicer Lab, press Reset, and confirm visually |
+| ☑ | Brief's starting pose matches the slicer: stem along X, stem end towards −X, flange tip down (−Z) | Load `Mesh/validated.stl` in Slicer Lab, press Reset, and confirm visually |
 
-**Recorded 2026-12-06:** all dimensions match; flange 75.00 (STL kept); FS2 CRITICAL, U1 CRITICAL, NF1 LOW; title block "inches" noted as a drawing error.
+**Recorded 2026-12-06:** all dimensions match; flange 75.00 (STL kept); FS2 CRITICAL, U1 CRITICAL, NF1 LOW; title block "inches" noted as a drawing error; drawing leader lines correct; Slicer Lab start pose matches the brief.
 
 ## C. Quality rubric (`AI/validation/quality_rubric.md`)
 
 | ✓ | Item |
 |---|---|
-| ☐ | Read the five criteria Q1–Q5. Approve them as written, or write down the changes |
+| ☑ | Read the five criteria Q1–Q5. Approve them as written, or write down the changes |
+
+**Recorded 2026-12-06:** rubric approved as written (U1 included in Q3).
 
 ## D. How to record the result
 

@@ -1,6 +1,6 @@
 <!--
 COMMON TASK BRIEF - identical text for Mode I and Mode II (book §3.7.1/§3.7.2).
-Version: 1.1 (2026-12-06): FS2/U1/NF1 roles verified in Onshape. Prepared by Claude Code (assistant). STATUS: DRAFT - PENDING G1 completion.
+Version: 1.1 (2026-12-06): FS2/U1/NF1 roles verified in Onshape. Prepared by Claude Code (assistant). STATUS: FROZEN after G1 (2026-12-06). Commit hash recorded in session_log.md. Do not edit.
 Before use: the team verifies the functional-surface labels (G1) and the profile values, then
 freezes this file (record the git commit hash in session_log.md). Do not edit it between the
 two sessions. Everything between the BEGIN/END markers is pasted verbatim into both sessions.

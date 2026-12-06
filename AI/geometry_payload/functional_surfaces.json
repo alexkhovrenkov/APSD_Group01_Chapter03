@@ -1,9 +1,9 @@
 {
   "_purpose": "HUMAN ANNOTATION INPUT (not extracted from the STL). Functional-surface labels shared by the Mode I and Mode II common brief, and geometric selectors used by analyze_surfaces.py to locate each labelled surface in the mesh.",
-  "status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)",
+  "status": "VERIFIED",
   "proposed_by": "Claude Code (assistant), 2026-12-04, from CAD/STEPPE_drawing.pdf, CAD/assembly_3parts.pdf and CAD/interface_checks.pdf",
-  "verified_by": null,
-  "verified_date": null,
+  "verified_by": "Ezgi Kutlu and Alexei Khovrenkov",
+  "verified_date": "2026-12-06",
   "verification_instructions": "At gate G1 a team member checks each label against the Onshape assembly (CAD/Onshape_link.txt), corrects the role/criticality, sets verified_by/verified_date and changes status to VERIFIED. Re-run analyze_surfaces.py afterwards. Do not run the AI sessions with unverified labels.",
   "selector_frame": "STL export frame of Mesh/validated.stl (mm). Stem axis along X, flange rear face at x = 0, stem end at x = -50, flange tip towards -Z.",
   "labels": [
@@ -118,9 +118,15 @@
   "verification_record": [
     {
       "date": "2026-12-06",
-      "by": "team member (git user Julymichy.14; name to be confirmed)",
+      "by": "Ezgi Kutlu and Alexei Khovrenkov (reported to Claude Code from git account Julymichy.14)",
       "method": "Onshape Part Studio Measure tool and assembly inspection, reported to Claude Code",
       "result": "FS1 dia 19.9, U1 dia 39, FS4 dia 5 depth 20 blind, FS3 dia 4, cross-hole axis 7.01 mm from stem end, flange height 75.00 mm: all confirmed. Roles: FS2 CRITICAL, U1 CRITICAL, NF1 LOW."
+    },
+    {
+      "date": "2026-12-06",
+      "by": "Ezgi Kutlu and Alexei Khovrenkov (reported to Claude Code from git account Julymichy.14)",
+      "method": "Visual check of the labelled Mode I drawing and of the Slicer Lab start pose after Reset",
+      "result": "All label leader lines point at the correct surfaces; start pose matches the brief (stem along X, flange tip down)."
     }
   ]
 }
