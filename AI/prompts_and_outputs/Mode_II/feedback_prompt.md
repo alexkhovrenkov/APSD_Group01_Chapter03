@@ -1,12 +1,12 @@
 # Mode II – feedback prompt (G1/G3 iteration)
 
-**STATUS: READY (2026-12-06): slicer results filled in from the confirmation run.** The corrections are filled in from the review of the archived response (`AI/validation/ai_response_review.md`). The slicer section stays **PENDING** until this candidate's own confirmation slice is exported as `Gcode/AI-II.gcode`. Then fill it from that run only. The original incognito chat was closed, so do not paste this block alone: send `session_packets/Mode_II/feedback_message.txt`, which `build_session_packets.py` assembles from the original message, the archived verbatim response and this block, in a **new incognito chat**, with the same attachment.
+**STATUS: READY (2026-12-06): slicer results filled in from the confirmation run.** Wording corrected before sending to "sliced … and the layer preview inspected": the Simulate step had not been run (see revision log R012). The corrections are filled in from the review of the archived response (`AI/validation/ai_response_review.md`). The slicer section stays **PENDING** until this candidate's own confirmation slice is exported as `Gcode/AI-II.gcode`. Then fill it from that run only. The original incognito chat was closed, so do not paste this block alone: send `session_packets/Mode_II/feedback_message.txt`, which `build_session_packets.py` assembles from the original message, the archived verbatim response and this block, in a **new incognito chat**, with the same attachment.
 
 Do not mention human runs, rankings, or the other mode's candidate or results.
 
 ===== BEGIN FEEDBACK =====
 
-Thank you. A human team member has checked your answer against the CAD model and the payload, and your primary candidate (one "Y" click) has been sliced and simulated in Slicer Lab. These are the corrections, followed by the observed slicer results for your candidate.
+Thank you. A human team member has checked your answer against the CAD model and the payload, and your primary candidate (one "Y" click) has been sliced in Slicer Lab and the layer preview inspected. These are the corrections, followed by the observed slicer results for your candidate.
 
 ## Corrections (source: payload frame definition and CAD model, checked 2026-12-06)
 

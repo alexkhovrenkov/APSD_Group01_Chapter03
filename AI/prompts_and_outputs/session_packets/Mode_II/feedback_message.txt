@@ -319,7 +319,7 @@ These are listed in full in the JSON. In order of priority:
 
 ----- End of your earlier answer. Feedback follows. -----
 
-Thank you. A human team member has checked your answer against the CAD model and the payload, and your primary candidate (one "Y" click) has been sliced and simulated in Slicer Lab. These are the corrections, followed by the observed slicer results for your candidate.
+Thank you. A human team member has checked your answer against the CAD model and the payload, and your primary candidate (one "Y" click) has been sliced in Slicer Lab and the layer preview inspected. These are the corrections, followed by the observed slicer results for your candidate.
 
 ## Corrections (source: payload frame definition and CAD model, checked 2026-12-06)
 

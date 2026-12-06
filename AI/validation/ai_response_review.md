@@ -81,3 +81,16 @@ H1, the identical orientation, has support markers in the G-code: 0.055 g (18.56
 | G1 per mode (feature recognition checked) | PASS (Mario and Julissa) | PASS (Mario and Julissa); return the tip-direction correction |
 | G2 (rotation, envelope, contact, overhang, duplicates) | PASS (Mario and Julissa); duplicate of H1 | PASS (Mario and Julissa); duplicate of H1 |
 | G3 (slice, simulate, feedback iteration) | next: confirmation slice, then a feedback prompt with the corrections and this candidate's own slicer results | same |
+
+## 6. Mode I revised response (feedback iteration 1, 2026-12-06)
+
+| Item | Result |
+|---|---|
+| Orientation | Unchanged: one Y click (still AI-I, so no new run) |
+| Confidence | medium → high |
+| Use of the feedback | All 8 corrections were taken up. It dropped both conditional support regions and quoted the observed support correctly (0.055 g, z 41.4–44.8 mm, FS3 only) |
+| New content | The FS3 → FS4 → FS3 drilling order (debris from FS3 falls into blind FS4); a warning about the thin wall between the FS3 crown and the chamfer; root-fillet mitigation with a matching chamfer on APSD-MILLING |
+| Claims checked | FS3 axis at z = 50 − 7.01 ≈ 43.0 mm, correct; the wall at the chamfered end, (11.9 − 5)/2 = 3.45 mm, correct; "Y then Z" gives the same support, correct (yaw only) |
+| Still open in its answer | Whether FS4 reaches below the FS2 plane. From the geometry: FS2 is at z = 20 mm and the FS4 drill tip at z = 28.5 mm, so FS4 ends 8.5 mm above the stem root and the root section is solid. This was not supplied in the feedback; it was only answerable from the drawing with dimensions |
+| Context | The feedback message said "sliced and simulated" although only slicing and the preview had been done (revision log R012) |
+

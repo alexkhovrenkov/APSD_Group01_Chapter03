@@ -2,3 +2,4 @@ entry_id,date,person,mode,activity,start_time,end_time,duration_min,measured_or_
 E000,2026-12-04,Claude Code (assistant),Common,Pipeline development (scripts; tests; templates),,,NOT MEASURED,not measured,Assistant session duration was not timed; do not use as an effort figure
 E001,2026-12-06,Julissa,Mode I,Initial AI session (paste prompt; attach drawing; copy response),,,2,reported by operator,incognito chat; clock times not recorded
 E002,2026-12-06,Julissa,Mode II,Initial AI session (paste prompt; attach payload; copy response),,,4,reported by operator,incognito chat; clock times not recorded
+E003,2026-12-06,Julissa,Mode I,Feedback iteration 1 (new incognito chat; paste replay message; copy response),14:12,14:14,2,measured (operator clock times),

@@ -1,0 +1,109 @@
+{
+  "timestamp": "2026-12-06T14:16:48",
+  "python": "3.13.12 (v3.13.12:1cbe4818347, Feb  3 2026, 13:36:53) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "git_commit": "96612e4e80e0e6a054e54fd3ef7951eae1c0d264",
+  "git_worktree_dirty": true,
+  "mesh": "Mesh/validated.stl",
+  "mesh_sha256_before": "8ec4e235f812187fdb0e177126461c779406c11383c9fc66fec9db1aefb137be"
+}
+
+===== prepare_mode_I_drawing =====
+wrote AI/prompts_and_outputs/Mode_I/drawing_input/STEPPE_isometric.png and AI/prompts_and_outputs/Mode_I/drawing_input/STEPPE_isometric_labelled.png
+
+===== extract_geometry =====
+Mesh/validated.stl  sha256=8ec4e235f812187f…  binary  1306284 B
+triangles=26124 welded vertices=13060 components=1 watertight=True winding_consistent=True degenerate=0
+bbox size mm: [50.0, 49.9989, 74.9995]  volume mm3: 46691.60  area mm2: 10438.09
+centre of mass mm: [-12.7012, -0.0, -4.8052]
+units: CONSISTENT_WITH_MM | mesh_report.csv cross-check: ALL MATCH
+
+===== analyze_surfaces =====
+surface groups: {'CONE': {'count': 2, 'area_mm2': 305.41}, 'CURVED_OTHER': {'count': 2, 'area_mm2': 702.83}, 'CYLINDER_CONCAVE': {'count': 2, 'area_mm2': 481.93}, 'CYLINDER_CONVEX': {'count': 4, 'area_mm2': 3673.16}, 'PLANE': {'count': 6, 'area_mm2': 5274.76}}
+  S001 PLANE             A=  2638.04  n=[1.0, 0.0, 0.0]   None ['NF1']
+  S002 PLANE             A=   993.83  n=[-1.0, 0.0, 0.0]   10.0 
+  S003 PLANE             A=   883.28  n=[-1.0, 0.0, 0.0]   20.0 ['FS2']
+  S004 PLANE             A=   334.31  n=[0.0, 0.927, -0.375]   25.0004 
+  S005 PLANE             A=   333.73  n=[0.0, -0.927, -0.375]   25.0 
+  S006 PLANE             A=    91.56  n=[-1.0, 0.0, 0.0]   50.0 
+  S007 CYLINDER_CONVEX   A=  1600.34  n=[1.0, 0.0, 0.0]  x 19.9 ['FS1']
+  S008 CYLINDER_CONVEX   A=   980.10  n=[-1.0, 0.0, 0.0]  x 39.0 ['U1']
+  S009 CYLINDER_CONVEX   A=   879.77  n=[0.0, 0.0, 1.0]  x 50.0 
+  S010 CYLINDER_CONVEX   A=   212.95  n=[0.0001, -0.0032, -1.0]  x 20.0 
+  S011 CYLINDER_CONCAVE  A=   286.56  n=[-1.0, 0.0, 0.0]  x 5.0 ['FS4']
+  S012 CYLINDER_CONCAVE  A=   195.37  n=[-1.0, 0.0, 0.0]  z 3.98 ['FS3']
+  S013 CONE              A=   282.51  n=[-1.0, -0.0, -0.0]   44.99 
+  S014 CONE              A=    22.90  n=[-1.0, -0.0, 0.0]   58.99 
+label matches: [('FS1', ['S007']), ('FS2', ['S003']), ('FS3', ['S012']), ('FS4', ['S011']), ('U1', ['S008']), ('NF1', ['S001'])]
+planar bed-contact candidates:
+   [1.0, 0.0, 0.0] 2638.04 margin 23.2 ['S001']
+   [-0.0, 0.92702, -0.37501] 334.31 margin -3.4 ['S004']
+   [-0.0, -0.92702, -0.375] 333.73 margin -3.4 ['S005']
+   [-1.0, 0.0, 0.0] 91.56 margin 1.14 ['S006']
+export-frame overhang area mm2: 671.07
+symmetry: [('x = -25.0000', False, 39.8734), ('y = 0.0000', True, 0.3887), ('z = -12.4997', False, 24.9993)]
+payload bytes: 22478
+
+===== build_session_packets =====
+packets: AI/prompts_and_outputs/session_packets  status: READY
+  Mode_I: message 6474 chars, attachment AI/prompts_and_outputs/session_packets/Mode_I/STEPPE_isometric_labelled.png sha256 ef779080ffe3...
+  Mode_II: message 7105 chars, attachment AI/prompts_and_outputs/session_packets/Mode_II/mode_II_input.json sha256 75a6a5ff6145...
+
+===== analyze_orientations =====
+GEOMETRIC PREDICTION - not slicer output; not support filament consumption; do not share with initial AI sessions
+H0     rot=[] dims=[50.0, 49.9989, 74.9995] layers=375 fits=True
+       bed contact 14.033 mm2 (1st-layer section 26.283), UNSTABLE (COM outside contact polygon) - relies on support/adhesion
+       overhang 671.07 mm2 (projected 627.441), support-volume proxy 18173.9 mm3, FS needing support {'FS1': 303.539, 'U1': 190.575, 'FS4': 50.151}
+       UNIQUE  rigid-transform ok=True
+H1     rot=[['y', 90.0]] dims=[74.9995, 49.9989, 50.0] layers=250 fits=True
+       bed contact 2638.043 mm2 (1st-layer section 2638.043), STABLE (COM inside contact polygon)
+       overhang 36.573 mm2 (projected 34.325), support-volume proxy 128.6 mm3, FS needing support {'FS3': 36.573}
+       UNIQUE  rigid-transform ok=True
+H2     rot=[['x', 90.0]] dims=[50.0, 74.9995, 49.9989] layers=250 fits=True
+       bed contact 20.0 mm2 (1st-layer section 41.215), UNSTABLE (COM outside contact polygon) - relies on support/adhesion
+       overhang 1220.415 mm2 (projected 1140.731), support-volume proxy 9765.4 mm3, FS needing support {'FS1': 316.037, 'U1': 190.575, 'FS4': 61.082, 'FS3': 39.478}
+       UNIQUE  rigid-transform ok=True
+AI-I   rot=[['y', 90.0]] dims=[74.9995, 49.9989, 50.0] layers=250 fits=True
+       bed contact 2638.043 mm2 (1st-layer section 2638.043), STABLE (COM inside contact polygon)
+       overhang 36.573 mm2 (projected 34.325), support-volume proxy 128.6 mm3, FS needing support {'FS3': 36.573}
+       GEOMETRICALLY EQUIVALENT to H1 (same up-vector; differs at most by a rotation about build Z) - reference the existing run instead of claiming a new experiment  rigid-transform ok=True
+AI-II  rot=[['y', 90.0]] dims=[74.9995, 49.9989, 50.0] layers=250 fits=True
+       bed contact 2638.043 mm2 (1st-layer section 2638.043), STABLE (COM inside contact polygon)
+       overhang 36.573 mm2 (projected 34.325), support-volume proxy 128.6 mm3, FS needing support {'FS3': 36.573}
+       GEOMETRICALLY EQUIVALENT to H1, AI-I (same up-vector; differs at most by a rotation about build Z) - reference the existing run instead of claiming a new experiment  rigid-transform ok=True
+
+===== analyze_gcode =====
+AI-I   lines=511532 sha=c8cef951e30b complete=True modes={'G90': 1}/{'M83': 1} layers=250 (header 250) h1=0.2 h=0.2
+       filament net 7881.82 mm (footer 7882.62) = 23.508 g (footer 23.51); support 18.56 mm = 0.055 g; time 118.63 / 122.43 min; dup=['AI-II', 'H1']
+AI-II  lines=511532 sha=c8cef951e30b complete=True modes={'G90': 1}/{'M83': 1} layers=250 (header 250) h1=0.2 h=0.2
+       filament net 7881.82 mm (footer 7882.62) = 23.508 g (footer 23.51); support 18.56 mm = 0.055 g; time 118.63 / 122.43 min; dup=['AI-I', 'H1']
+H0     lines=472049 sha=a82c6d48b905 complete=True modes={'G90': 1}/{'M83': 1} layers=375 (header 375) h1=0.2 h=0.2
+       filament net 10006.53 mm (footer 10007.33) = 29.845 g (footer 29.85); support 1568.09 mm = 4.677 g; time 180.48 / 184.3 min; dup=-
+H1     lines=511532 sha=c8cef951e30b complete=True modes={'G90': 1}/{'M83': 1} layers=250 (header 250) h1=0.2 h=0.2
+       filament net 7881.82 mm (footer 7882.62) = 23.508 g (footer 23.51); support 18.56 mm = 0.055 g; time 118.63 / 122.43 min; dup=['AI-I', 'AI-II']
+H2     lines=441481 sha=f4e0bcc34dc5 complete=True modes={'G90': 1}/{'M83': 1} layers=250 (header 250) h1=0.2 h=0.2
+       filament net 8963.68 mm (footer 8964.48) = 26.735 g (footer 26.74); support 496.24 mm = 1.48 g; time 152.4 / 156.22 min; dup=-
+
+===== compare_orientations =====
+    1 H0     Human      layers=375 time=184.3 total=29.85 support=4.677 score=PENDING feasible=yes
+    2 H1     Human      layers=250 time=122.43 total=23.51 support=0.055 score=PENDING feasible=yes
+    3 H2     Human      layers=250 time=156.22 total=26.74 support=1.48 score=PENDING feasible=yes
+ AI-I AI-I   AI Mode I  layers=250 time=122.43 total=23.51 support=0.055 score=PENDING feasible=yes
+AI-II AI-II  AI Mode II layers=250 time=122.43 total=23.51 support=0.055 score=PENDING feasible=yes
+FINAL FINAL  FINAL (see selection) layers=PENDING time=PENDING total=PENDING support=N/A score=PENDING feasible=PENDING
+cross-check: all consistent
+charts: ['printing_time_comparison.png', 'material_comparison.png']
+
+===== pytest =====
+, m, f)).read()
+                if "STATUS: PENDING" not in txt:
+>                   assert "Model name and version" in txt and "PENDING" not in txt.split("Verbatim response")[0], f
+E                   AssertionError: revised_response.md
+E                   assert ('Model name and version' in '# Mode I – revised AI response (after feedback iteration 1)\n\n**STATUS: ARCHIVED.** Response pasted by the operator; the verbatim section below is unedited. The orientation is unchanged (one "Y" click), so no new revision ID or new slicing run is needed.\n\n| Field | Value |\n|---|---|\n| Model and version (must equal initial) | Claude Opus 5.5, effort High (same as the initial session) |\n| Date/time | 2026-12-06, 14:12–14:14 (operator) |\n| Operator | Julissa |\n| Session | New incognito chat (the initial chat was closed); conversation replayed in one message |\n| Feedback prompt sent | session_packets/Mode_I/feedback_message.txt at commit d09f939, SHA-256 470b60a7e17cd787b543561565414fcbd59356645460f812436e37931a80858e, with the same attachment STEPPE_isometric_labelled.png |\n| Revision ID | none (orientation unchanged; still AI-I = one Y click) |\n| Raw export / screenshot | TO ADD (screenshots under Mode_I/raw/) |\n\n## Verbatim response\n\n# Revised orientation for APSD-STEPPE: one "Y" click, unchanged\n\n**I am keeping one "Y" click.** NF1 goes on the bed and the stem points straight up. The slicer confirmed this as close to the support minimum: 0.055 g of support, all ...** Bending or pull-out of the stem puts tension across layers there, which is FDM\'s weakest direction. The likely failure is a clean break at the FS2 plane.\n- **Axial compression** onto FS2 is not a concern.\n- **Cooling.** The small stem layers print quickly under 100 % fan, which may further reduce bonding across layers.\n- **Possible hollow root.** If FS4 reaches below the FS2 plane, the root section is annular, which reduces its bending strength.\n- **Boss/flange junction.** This interface is less critical, and the R2 fillet now helps.\n\nSince the loads are unspecified, I can only flag the risk, not accept or reject it. Possible mitigations, all outside the fixed print setup:\n- a root fillet, with a matching chamfer on the APSD-MILLING eye so FS2 still seats;\n- a design-side load check;\n- a bend test on a sacrificial print.\n\n**10. Uncertainties and checks**\n\nThese are listed in the JSON. The priorities are:\n- the load case for the stem root;\n- the FS2 height compared with the depth of FS4;\n- the first layer at the flange tip;\n- the FS3 → FS4 → FS3 drilling order, with debris clearing;\n- measuring FS1 and test-fitting it in APSD-MILLING, with FS2 seated flush.\n')
+
+AI/scripts/tests/test_pipeline_outputs.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED AI/scripts/tests/test_pipeline_outputs.py::test_no_fabricated_ai_output
+======================== 1 failed, 81 passed in 23.36s =========================
+
+mesh_sha256_after: 8ec4e235f812187fdb0e177126461c779406c11383c9fc66fec9db1aefb137be  unchanged=True
