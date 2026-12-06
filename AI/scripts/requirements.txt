@@ -1,0 +1,8 @@
+# Part E pipeline (Python 3.13 tested). Install into a virtual environment:
+#   python3 -m venv .venv && .venv/bin/pip install -r AI/scripts/requirements.txt
+numpy>=2.0        # all geometry
+scipy>=1.11       # convex hulls, connected components, KD-tree (symmetry test)
+matplotlib>=3.8   # comparison charts
+pymupdf>=1.24     # rasterises the isometric view from CAD/STEPPE_drawing.pdf (Mode I input)
+pytest>=8.0       # test suite
+# trimesh / networkx are NOT required by the Part E scripts (Geometry/scripts/mesh_check.py uses them)

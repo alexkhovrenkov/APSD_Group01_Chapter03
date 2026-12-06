@@ -1,0 +1,203 @@
+{
+  "generated_by": "AI/scripts/extract_geometry.py v1.0.0",
+  "units": "mm",
+  "units_verification": {
+    "assumed_unit": "mm",
+    "stl_encodes_units": false,
+    "status": "CONSISTENT_WITH_MM",
+    "evidence": [
+      {
+        "source": "bounding box vs drawing dimensions (50 axial, 2xR25 = 50, 75.00 height)",
+        "sorted_bbox_mm": [
+          49.9989,
+          50.0,
+          74.9995
+        ],
+        "sorted_drawing_mm": [
+          50.0,
+          50.0,
+          75.0
+        ],
+        "ratios": [
+          0.99998,
+          1.0,
+          0.99999
+        ],
+        "note": "an inch export would give ratios ~0.039 or ~25.4, m would give ~0.001/1000"
+      },
+      {
+        "source": "Mesh/mesh_report.csv",
+        "units_column": "mm"
+      },
+      {
+        "source": "Slicing/profile.csv (Positioning/Scale)",
+        "note": "team recorded 'Scale 100 %, verified 50.0 x 50.0 x 75.0 mm; 46.69 cm3'"
+      },
+      {
+        "source": "Slicing/screenshots/H1/H1_1_prepare.png",
+        "note": "Slicer Lab shows Size 75.0 x 50.0 x 50.0 mm, Volume 46.69 cm3 at Scale 100 %"
+      }
+    ],
+    "known_inconsistencies": [
+      "CAD/STEPPE_drawing.pdf title block reads 'DIMENSIONS ARE IN INCHES' (Onshape template text) while all dimension values are millimetre-scale; CAD/assembly_3parts.pdf states millimetres.",
+      "Flange height: team drawing and STL = 75.00 mm, instructor reference drawing = 75.83 mm (Part A dimensional question; not modified here)."
+    ]
+  },
+  "coordinate_system": {
+    "frame": "STL export frame (Onshape, Z-up export), right-handed",
+    "note": "no rotation or translation applied; facet IDs F00000.. follow STL file order"
+  },
+  "measurements": {
+    "source_file": "Mesh/validated.stl",
+    "sha256": "8ec4e235f812187fdb0e177126461c779406c11383c9fc66fec9db1aefb137be",
+    "last_git_commit_touching_file": "bab86c5d9ef375792180153dd6f95366bb7687bc 2026-12-03T21:37:59+01:00",
+    "stl_format": "binary",
+    "stl_header": "",
+    "file_size_bytes": 1306284,
+    "declared_triangle_count": 26124,
+    "triangle_count": 26124,
+    "vertex_count_unwelded": 78372,
+    "vertex_count_welded": 13060,
+    "welding_rule": "exact float32 coordinate equality (no tolerance merge)",
+    "surface_area_mm2": 10438.086737402438,
+    "volume_mm3": 46691.59927209259,
+    "volume_valid": true,
+    "center_of_mass_mm": [
+      -12.701157625154623,
+      -1.136892870910731e-05,
+      -4.805246755828371
+    ],
+    "center_of_mass_valid": true,
+    "bbox": {
+      "min": [
+        -50.0,
+        -24.999448776245117,
+        -49.999454498291016
+      ],
+      "max": [
+        0.0,
+        24.999448776245117,
+        25.0
+      ],
+      "size": [
+        50.0,
+        49.998897552490234,
+        74.99945449829102
+      ]
+    },
+    "watertight": true,
+    "winding_consistent": true,
+    "edges": {
+      "edges": 39186,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "watertight": true,
+      "winding_consistent": true,
+      "repeated_directed_edges": 0
+    },
+    "connected_components": 1,
+    "component_facet_counts": [
+      26124
+    ],
+    "euler_number": -2,
+    "outward_normals": true,
+    "degenerate_facets_zero_area": 0,
+    "facets_with_repeated_vertex_index": 0,
+    "facet_area_mm2": {
+      "min": 8.983094888570075e-05,
+      "max": 794.953593298957,
+      "mean": 0.3995592840836946
+    },
+    "edge_length_mm": {
+      "min": 0.0006437266314374305,
+      "max": 49.99889804195743,
+      "mean": 1.9572556367606209
+    },
+    "stored_normals": {
+      "zero_length": 0,
+      "agree_with_winding_dot_gt_0.99": 26124,
+      "opposite_to_winding_dot_lt_-0.99": 0,
+      "note": "geometry uses normals recomputed from vertex winding; stored normals are only compared"
+    },
+    "normal_unit_length_max_error": 3.3306690738754696e-16,
+    "genus": 2
+  },
+  "crosscheck_mesh_report_csv": {
+    "status": "ALL MATCH",
+    "checks": [
+      {
+        "field": "triangles",
+        "this_script": 26124,
+        "mesh_report_csv": "26124",
+        "match": true
+      },
+      {
+        "field": "unique_vertices",
+        "this_script": 13060,
+        "mesh_report_csv": "13060",
+        "match": true
+      },
+      {
+        "field": "bbox_x_mm",
+        "this_script": 50.0,
+        "mesh_report_csv": "50.0",
+        "match": true
+      },
+      {
+        "field": "bbox_y_mm",
+        "this_script": 49.999,
+        "mesh_report_csv": "49.999",
+        "match": true
+      },
+      {
+        "field": "bbox_z_mm",
+        "this_script": 74.999,
+        "mesh_report_csv": "74.999",
+        "match": true
+      },
+      {
+        "field": "volume_mm3",
+        "this_script": 46691.6,
+        "mesh_report_csv": "46691.6",
+        "match": true
+      },
+      {
+        "field": "surface_area_mm2",
+        "this_script": 10438.09,
+        "mesh_report_csv": "10438.09",
+        "match": true
+      },
+      {
+        "field": "watertight",
+        "this_script": true,
+        "mesh_report_csv": "True",
+        "match": true
+      },
+      {
+        "field": "file_size_bytes",
+        "this_script": 1306284,
+        "mesh_report_csv": "1306284",
+        "match": true
+      }
+    ]
+  },
+  "drawing_reference_dimensions": {
+    "source_team_drawing": "CAD/STEPPE_drawing.pdf",
+    "source_reference_drawing": "Exercise book Ch.3 'Source materials and reference drawings' (not in repo)",
+    "overall_axial_length_mm": 50.0,
+    "flange_outer_arc_radius_mm": 25.0,
+    "flange_height_team_drawing_mm": 75.0,
+    "flange_height_reference_drawing_mm": 75.83,
+    "stem_diameter_mm": 19.9
+  },
+  "uncertainties": [
+    "STL stores planar triangles only: cylinders, fillets and holes are polygonal approximations (chord error of the O19.9 section recorded in Mesh/mesh_report.csv).",
+    "STL encodes no units, tolerances, material, surface finish or design intent; units verified externally (units_verification).",
+    "Feature semantics (which surface mates with which part) are not in the STL; functional labels are human annotations (AI/geometry_payload/functional_surfaces.json).",
+    "Overall flange height in the mesh (75.00 mm) differs from the instructor reference drawing (75.83 mm); to be resolved at gate G1."
+  ],
+  "outputs": {
+    "facets_csv": "AI/geometry_payload/facets.csv",
+    "vertices_csv": "AI/geometry_payload/vertices.csv"
+  }
+}

@@ -1,0 +1,2 @@
+entry_id,date,mode,run_or_rev_id,event_type,actor,description,files,human_intervention,approved_by,status
+R000,2026-12-04,Common,-,infrastructure,Claude Code (assistant),Created Part E pipeline: geometry extraction; surface analysis; Mode II payload; orientation and G-code analysers; comparison; prompts and templates. No AI experiment run and no human approval recorded.,AI/,no,,DONE

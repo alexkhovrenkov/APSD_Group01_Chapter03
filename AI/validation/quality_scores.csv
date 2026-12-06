@@ -1,0 +1,7 @@
+run_id,rubric_status,Q1_bed_stability,Q2_support_access,Q3_functional_surfaces,Q4_hole_printability,Q5_layer_strength,total_0_10,scored_by,second_scorer,date,evidence,notes
+H0,PENDING,,,,,,,,,,,rubric not yet approved by team
+H1,PENDING,,,,,,,,,,,rubric not yet approved by team
+H2,PENDING,,,,,,,,,,,rubric not yet approved by team
+AI-I,PENDING,,,,,,,,,,,no AI-I slicing run yet
+AI-II,PENDING,,,,,,,,,,,no AI-II slicing run yet
+FINAL,PENDING,,,,,,,,,,,no final selection yet

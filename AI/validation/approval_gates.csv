@@ -1,0 +1,19 @@
+gate,mode,check,status,evidence_path,approver,date,notes
+G1,Common,Functional-surface labels FS1-FS4/U1/NF1 verified against Onshape assembly,PENDING,AI/geometry_payload/functional_surfaces.json,,,Labels proposed by assistant; must be verified before any AI session
+G1,Common,Scale and units (mm) verified,PENDING,AI/geometry_payload/mesh_validation.json,,,Automated check CONSISTENT_WITH_MM; human confirmation needed
+G1,Common,Coordinate axes in common brief match STL export frame,PENDING,AI/prompts_and_outputs/common_task_brief.md,,,
+G1,Common,Dimensional discrepancies resolved or documented (flange height 75.00 vs reference 75.83; cross-hole position 7.01 mm from stem end),PENDING,AI/geometry_payload/geometry_manifest.json,,,
+G1,Common,Quality rubric approved,PENDING,AI/validation/quality_rubric.md,,,
+G1,Mode I,AI feature recognition checked against drawing/Onshape (visible + hidden features),PENDING,AI/prompts_and_outputs/Mode_I/initial_response.md,,,
+G1,Mode I,Missing/ambiguous geometry supplied to AI recorded,PENDING,AI/prompts_and_outputs/Mode_I/feedback_prompt.md,,,
+G1,Mode II,AI interpretation of payload checked against manifest/Onshape,PENDING,AI/prompts_and_outputs/Mode_II/initial_response.md,,,
+G2,Mode I,Rotation reproduced with analyze_orientations.py; build envelope; bed contact; overhang threshold; profile unchanged; support accessibility,PENDING,AI/orientation_analysis/orientation_metrics.json,,,
+G2,Mode II,Rotation reproduced with analyze_orientations.py; build envelope; bed contact; overhang threshold; profile unchanged; support accessibility,PENDING,AI/orientation_analysis/orientation_metrics.json,,,
+G3,Mode I,AI-I sliced and simulated in Slicer Lab; layers/checks inspected; G-code exported,PENDING,Gcode/AI-I.gcode,,,
+G3,Mode I,At least one feedback iteration returned to AI and revised response archived,PENDING,AI/prompts_and_outputs/Mode_I/revised_response.md,,,
+G3,Mode II,AI-II sliced and simulated in Slicer Lab; layers/checks inspected; G-code exported,PENDING,Gcode/AI-II.gcode,,,
+G3,Mode II,At least one feedback iteration returned to AI and revised response archived,PENDING,AI/prompts_and_outputs/Mode_II/revised_response.md,,,
+G4,Common,All candidates compared (Table 3.3),PENDING,Slicing/comparison/orientation_comparison.csv,,,
+G4,Common,Final orientation approved by named team member,PENDING,AI/revision_log.csv,,,
+G4,Common,FINAL.gcode regenerated from accepted configuration and re-simulated,PENDING,Gcode/FINAL.gcode,,,
+G4,Common,No unverified AI-edited G-code released (if AI proposed code edits: original kept; changes explained; full program tested),PENDING,,,,

@@ -1,0 +1,2 @@
+entry_id,date,person,mode,activity,start_time,end_time,duration_min,measured_or_estimated,notes
+E000,2026-12-04,Claude Code (assistant),Common,Pipeline development (scripts; tests; templates),,,NOT MEASURED,not measured,Assistant session duration was not timed; do not use as an effort figure

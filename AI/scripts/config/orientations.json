@@ -1,0 +1,12 @@
+{
+  "_note": "Orientation definitions evaluated by analyze_orientations.py. Rotations use the convention below; for Slicer Lab, each [axis, 90] entry is one click of the 'Rotate 90°' button for that axis, in the listed order. Add AI candidates and revisions here AFTER the AI response has been archived (G2 gate). Results of this analysis must NOT be given to the initial Mode I / Mode II AI sessions.",
+  "convention": "extrinsic",
+  "convention_definition": "right-handed rotations about the FIXED world axes, applied in the listed order (R = R_n ... R_1); identical to Slicer Lab's Rotate 90° buttons. After rotation the part is centred on the bed and its lowest point is placed at Z = 0.",
+  "orientations": [
+    {"run_id": "H0", "source": "Human", "rotation": [], "slicer_lab_clicks": "none", "definition_source": "Slicing/orientation_runs.csv (rotation 'none (as exported)')"},
+    {"run_id": "H1", "source": "Human", "rotation": [["y", 90]], "slicer_lab_clicks": "Y", "definition_source": "Slicing/orientation_runs.csv (rotation 'Rotate 90° about Y')"},
+    {"run_id": "H2", "source": "Human", "rotation": [["x", 90]], "slicer_lab_clicks": "X", "definition_source": "Slicing/orientation_runs.csv (rotation 'Rotate 90° about X')"},
+    {"run_id": "AI-I", "source": "AI Mode I", "status": "PENDING - no AI response archived yet", "rotation": null},
+    {"run_id": "AI-II", "source": "AI Mode II", "status": "PENDING - no AI response archived yet", "rotation": null}
+  ]
+}
