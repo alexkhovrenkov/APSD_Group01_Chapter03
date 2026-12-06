@@ -1,0 +1,474 @@
+{
+  "generated_by": "AI/scripts/analyze_gcode.py v1.0.0",
+  "profile_inputs": {
+    "filament_diameter_mm": 1.75,
+    "density_g_cm3": 1.24
+  },
+  "results": [
+    {
+      "file": "Gcode/H0.gcode",
+      "run_id": "H0",
+      "sha256": "a82c6d48b90586459bee9b909c82ec4646da6173cd7688f6737d3f14fa83d4e6",
+      "body_sha256_no_comments": "e25623db737661697ced9dc8c58f695679db3cdce9116cba7ec9355f22341ec4",
+      "bytes": 13482541,
+      "lines": 472049,
+      "positioning_modes": {
+        "G90": 1
+      },
+      "extrusion_modes": {
+        "M83": 1
+      },
+      "final_extrusion_mode": "relative (M83)",
+      "g92_e_resets": 2,
+      "layer_count_header": 375,
+      "layer_count_extrusion_z": 375,
+      "first_layer_height_mm": 0.2,
+      "normal_layer_height_mm": 0.2,
+      "variable_layer_steps": [],
+      "max_extrusion_z_mm": 75.0,
+      "filament_net_e_mm": 10006.53,
+      "filament_deposited_mm": 10007.33,
+      "filament_footer_mm": 10007.33,
+      "net_e_vs_footer_rel_diff": 8e-05,
+      "filament_mass_net_e_g": 29.845,
+      "filament_mass_footer_g": 29.85,
+      "mass_inputs": {
+        "filament_diameter_mm": 1.75,
+        "density_g_cm3": 1.24,
+        "source": "Slicing/profile.csv"
+      },
+      "deposition_by_type_mm": {
+        "FILL": 3160.14,
+        "WALL-INNER": 2858.45,
+        "SUPPORT": 1568.09,
+        "WALL-OUTER": 1483.05,
+        "SKIN": 911.93,
+        "UNTYPED (before first ;TYPE:)": 21.5,
+        "SKIRT": 4.16
+      },
+      "support_markers_present": true,
+      "support_filament_mm": 1568.09,
+      "support_filament_g": 4.677,
+      "support_z_range_mm": [
+        0.2,
+        52.2
+      ],
+      "support_layers": 224,
+      "retractions": 4178,
+      "retracted_mm": 3342.4,
+      "unretract_or_prime_mm": 3341.6,
+      "nozzle_temps": [
+        0.0,
+        215.0
+      ],
+      "bed_temps": [
+        0.0,
+        60.0
+      ],
+      "temperature_commands": {
+        "M104": [
+          [
+            17,
+            215.0
+          ],
+          [
+            472039,
+            0.0
+          ]
+        ],
+        "M109": [
+          [
+            20,
+            215.0
+          ]
+        ],
+        "M140": [
+          [
+            18,
+            60.0
+          ],
+          [
+            472040,
+            0.0
+          ]
+        ],
+        "M190": [
+          [
+            19,
+            60.0
+          ]
+        ]
+      },
+      "fan_commands": [
+        [
+          29,
+          "M107",
+          null
+        ],
+        [
+          553,
+          "M106",
+          255.0
+        ],
+        [
+          472041,
+          "M107",
+          null
+        ]
+      ],
+      "fan_command_count": 3,
+      "homing_lines": [
+        21
+      ],
+      "levelling_lines": [
+        22
+      ],
+      "first_extrusion_line": 42,
+      "last_extrusion_line": 472030,
+      "first_layer_bbox_xy_excl_skirt_mm": [
+        103.813,
+        97.728,
+        150.016,
+        112.272
+      ],
+      "part_bbox_mm": [
+        100.001,
+        80.227,
+        0.2,
+        152.436,
+        129.773,
+        75.0
+      ],
+      "startup_ok": true,
+      "end_sequence": {
+        "heaters_off": true,
+        "fan_off_after_print": true,
+        "motors_off": true
+      },
+      "slicer_time_normal_min": 180.48,
+      "slicer_time_total_incl_heating_min": 184.3,
+      "m73_initial_remaining_min": 184.0,
+      "time_authority": "slicer-reported (no independent time model implemented)",
+      "footer": {
+        "footer_filament_mm": "10007.33",
+        "footer_filament_g": "29.85",
+        "footer_cost": "0.84",
+        "footer_time_normal": "3h 0m 29s",
+        "footer_time_total": "3h 4m 18s"
+      },
+      "complete": true,
+      "byte_identical_to": [],
+      "same_program_body_as": []
+    },
+    {
+      "file": "Gcode/H1.gcode",
+      "run_id": "H1",
+      "sha256": "c8cef951e30bc5bd22c8c566d5a8eadec0f43aa643a6810c2012f7b7318b8c8b",
+      "body_sha256_no_comments": "a9e317629df79faf7578a84c65f6d62785d8ad36d8290328ef327f649739bb37",
+      "bytes": 14859413,
+      "lines": 511532,
+      "positioning_modes": {
+        "G90": 1
+      },
+      "extrusion_modes": {
+        "M83": 1
+      },
+      "final_extrusion_mode": "relative (M83)",
+      "g92_e_resets": 2,
+      "layer_count_header": 250,
+      "layer_count_extrusion_z": 250,
+      "first_layer_height_mm": 0.2,
+      "normal_layer_height_mm": 0.2,
+      "variable_layer_steps": [],
+      "max_extrusion_z_mm": 50.0,
+      "filament_net_e_mm": 7881.82,
+      "filament_deposited_mm": 7882.62,
+      "filament_footer_mm": 7882.62,
+      "net_e_vs_footer_rel_diff": 0.0001,
+      "filament_mass_net_e_g": 23.508,
+      "filament_mass_footer_g": 23.51,
+      "mass_inputs": {
+        "filament_diameter_mm": 1.75,
+        "density_g_cm3": 1.24,
+        "source": "Slicing/profile.csv"
+      },
+      "deposition_by_type_mm": {
+        "FILL": 3297.09,
+        "SKIN": 1870.92,
+        "WALL-INNER": 1761.93,
+        "WALL-OUTER": 906.05,
+        "UNTYPED (before first ;TYPE:)": 21.5,
+        "SUPPORT": 18.56,
+        "SKIRT": 6.57
+      },
+      "support_markers_present": true,
+      "support_filament_mm": 18.56,
+      "support_filament_g": 0.055,
+      "support_z_range_mm": [
+        41.4,
+        44.8
+      ],
+      "support_layers": 18,
+      "retractions": 1168,
+      "retracted_mm": 934.4,
+      "unretract_or_prime_mm": 933.6,
+      "nozzle_temps": [
+        0.0,
+        215.0
+      ],
+      "bed_temps": [
+        0.0,
+        60.0
+      ],
+      "temperature_commands": {
+        "M104": [
+          [
+            17,
+            215.0
+          ],
+          [
+            511522,
+            0.0
+          ]
+        ],
+        "M109": [
+          [
+            20,
+            215.0
+          ]
+        ],
+        "M140": [
+          [
+            18,
+            60.0
+          ],
+          [
+            511523,
+            0.0
+          ]
+        ],
+        "M190": [
+          [
+            19,
+            60.0
+          ]
+        ]
+      },
+      "fan_commands": [
+        [
+          29,
+          "M107",
+          null
+        ],
+        [
+          1137,
+          "M106",
+          255.0
+        ],
+        [
+          511524,
+          "M107",
+          null
+        ]
+      ],
+      "fan_command_count": 3,
+      "homing_lines": [
+        21
+      ],
+      "levelling_lines": [
+        22
+      ],
+      "first_extrusion_line": 42,
+      "last_extrusion_line": 511513,
+      "first_layer_bbox_xy_excl_skirt_mm": [
+        87.711,
+        80.211,
+        162.29,
+        129.789
+      ],
+      "part_bbox_mm": [
+        85.291,
+        77.791,
+        0.2,
+        164.709,
+        132.209,
+        50.0
+      ],
+      "startup_ok": true,
+      "end_sequence": {
+        "heaters_off": true,
+        "fan_off_after_print": true,
+        "motors_off": true
+      },
+      "slicer_time_normal_min": 118.63,
+      "slicer_time_total_incl_heating_min": 122.43,
+      "m73_initial_remaining_min": 122.0,
+      "time_authority": "slicer-reported (no independent time model implemented)",
+      "footer": {
+        "footer_filament_mm": "7882.62",
+        "footer_filament_g": "23.51",
+        "footer_cost": "0.66",
+        "footer_time_normal": "1h 58m 38s",
+        "footer_time_total": "2h 2m 26s"
+      },
+      "complete": true,
+      "byte_identical_to": [],
+      "same_program_body_as": []
+    },
+    {
+      "file": "Gcode/H2.gcode",
+      "run_id": "H2",
+      "sha256": "f4e0bcc34dc5a926ece07dab5632844c6030f0fb5ce57e01d3c323dbeb043b11",
+      "body_sha256_no_comments": "88fcbc48d4a6e6a21d0daf6bc0dc827d6ec53c379f1a88efb5ffab222cc25011",
+      "bytes": 12598137,
+      "lines": 441481,
+      "positioning_modes": {
+        "G90": 1
+      },
+      "extrusion_modes": {
+        "M83": 1
+      },
+      "final_extrusion_mode": "relative (M83)",
+      "g92_e_resets": 2,
+      "layer_count_header": 250,
+      "layer_count_extrusion_z": 250,
+      "first_layer_height_mm": 0.2,
+      "normal_layer_height_mm": 0.2,
+      "variable_layer_steps": [],
+      "max_extrusion_z_mm": 50.0,
+      "filament_net_e_mm": 8963.68,
+      "filament_deposited_mm": 8964.48,
+      "filament_footer_mm": 8964.48,
+      "net_e_vs_footer_rel_diff": 9e-05,
+      "filament_mass_net_e_g": 26.735,
+      "filament_mass_footer_g": 26.74,
+      "mass_inputs": {
+        "filament_diameter_mm": 1.75,
+        "density_g_cm3": 1.24,
+        "source": "Slicing/profile.csv"
+      },
+      "deposition_by_type_mm": {
+        "FILL": 3138.43,
+        "WALL-INNER": 2672.32,
+        "WALL-OUTER": 1384.33,
+        "SKIN": 1247.24,
+        "SUPPORT": 496.24,
+        "UNTYPED (before first ;TYPE:)": 21.5,
+        "SKIRT": 4.43
+      },
+      "support_markers_present": true,
+      "support_filament_mm": 496.24,
+      "support_filament_g": 1.48,
+      "support_z_range_mm": [
+        0.2,
+        27.2
+      ],
+      "support_layers": 99,
+      "retractions": 2221,
+      "retracted_mm": 1776.8,
+      "unretract_or_prime_mm": 1776.0,
+      "nozzle_temps": [
+        0.0,
+        215.0
+      ],
+      "bed_temps": [
+        0.0,
+        60.0
+      ],
+      "temperature_commands": {
+        "M104": [
+          [
+            17,
+            215.0
+          ],
+          [
+            441471,
+            0.0
+          ]
+        ],
+        "M109": [
+          [
+            20,
+            215.0
+          ]
+        ],
+        "M140": [
+          [
+            18,
+            60.0
+          ],
+          [
+            441472,
+            0.0
+          ]
+        ],
+        "M190": [
+          [
+            19,
+            60.0
+          ]
+        ]
+      },
+      "fan_commands": [
+        [
+          29,
+          "M107",
+          null
+        ],
+        [
+          549,
+          "M106",
+          255.0
+        ],
+        [
+          441473,
+          "M107",
+          null
+        ]
+      ],
+      "fan_command_count": 3,
+      "homing_lines": [
+        21
+      ],
+      "levelling_lines": [
+        22
+      ],
+      "first_extrusion_line": 42,
+      "last_extrusion_line": 441462,
+      "first_layer_bbox_xy_excl_skirt_mm": [
+        103.813,
+        83.439,
+        150.016,
+        102.08
+      ],
+      "part_bbox_mm": [
+        100.001,
+        67.727,
+        0.2,
+        152.436,
+        142.273,
+        50.0
+      ],
+      "startup_ok": true,
+      "end_sequence": {
+        "heaters_off": true,
+        "fan_off_after_print": true,
+        "motors_off": true
+      },
+      "slicer_time_normal_min": 152.4,
+      "slicer_time_total_incl_heating_min": 156.22,
+      "m73_initial_remaining_min": 156.0,
+      "time_authority": "slicer-reported (no independent time model implemented)",
+      "footer": {
+        "footer_filament_mm": "8964.48",
+        "footer_filament_g": "26.74",
+        "footer_cost": "0.75",
+        "footer_time_normal": "2h 32m 24s",
+        "footer_time_total": "2h 36m 13s"
+      },
+      "complete": true,
+      "byte_identical_to": [],
+      "same_program_body_as": []
+    }
+  ]
+}

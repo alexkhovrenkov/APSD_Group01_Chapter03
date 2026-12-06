@@ -1,0 +1,1 @@
+support_vs_quality.png NOT GENERATED: no run has an approved predicted-quality score yet (AI/validation/quality_scores.csv, rubric AI/validation/quality_rubric.md).
