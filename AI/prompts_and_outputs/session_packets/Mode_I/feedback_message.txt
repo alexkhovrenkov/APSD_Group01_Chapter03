@@ -1,0 +1,298 @@
+## Task
+
+You are assisting with the additive-manufacturing process planning of a single part, **APSD-STEPPE**. It is item 3 of a three-part assembly with APSD-LATHE and APSD-MILLING. The part will be printed by FDM (filament deposition) in the teaching slicer "Slicer Lab". Please recommend a **build orientation**.
+
+**Engineering objective:**
+1. Minimise sacrificial support filament.
+2. While doing so, protect the functional surfaces listed below, assembly compatibility and the expected print quality.
+
+Material use and print time are secondary criteria. Turning support off where it is needed is **not** an acceptable way to save material.
+
+## Fixed printer and material configuration (do not change)
+
+| Item | Value |
+|---|---|
+| Printer profile | Prusa i3 MK3S+ (Slicer Lab), build volume 250 x 210 x 210 mm |
+| Material | PLA, filament diameter 1.75 mm, density 1.24 g/cm3 |
+| Nozzle and line width | Nozzle 0.4 mm; line width 0.45 mm (first layer 0.42 mm) |
+| Layers | Layer height 0.20 mm; first layer 0.20 mm |
+| Walls | 3 walls; 5 top layers; 4 bottom layers |
+| Infill | 20 % gyroid |
+| Temperatures | Nozzle 215 °C; bed 60 °C |
+| Cooling | Fan 100 % from layer 2 |
+| Support | Support ON, placement "Everywhere", density 15 %, 2 roof layers, XY gap 0.7 mm, Z gap 1 layer |
+| Overhang threshold | **55° measured from vertical** (0° = vertical wall, 90° = horizontal ceiling). Surfaces leaning more than 55° from vertical are supported; this equals 35° from horizontal. |
+| Bed adhesion | Skirt, 1 line, 2 mm distance (no brim, no raft) |
+| Scale | 100 % (the part is modelled in millimetres) |
+
+## Coordinate convention (part frame = the frame in which the part is first loaded into the slicer)
+
+- Right-handed X, Y, Z frame. **+Z is up**, i.e. the build direction away from the bed.
+- In the initial, unrotated pose:
+  - the stem axis is horizontal and lies along X;
+  - the stem end (with the axial hole) points towards −X;
+  - the flat flange rear face faces +X;
+  - the long axis of the flange runs along Z, with the narrow flange tip pointing down (−Z);
+  - Y completes the right-handed frame.
+- **Available rotations in Slicer Lab:** the buttons "Rotate 90°: X / Y / Z".
+  - Each click rotates the part by +90° about the **fixed** world axis (right-handed; positive means counter-clockwise when you look from the positive end of the axis towards the origin).
+  - Clicks are applied in the order made (extrinsic sequence).
+  - After every rotation Slicer Lab centres the part on the bed and drops its lowest point to Z = 0.
+  - Angles that are not multiples of 90° need an externally rotated STL and must be justified.
+
+## Functional-surface labels
+
+These labels are used in both experiments.
+
+| Label | Surface | Criticality |
+|---|---|---|
+| FS1 | Stem outer cylindrical surface, nominal diameter 19.9 mm. It is inserted into the eye of APSD-MILLING (mating surface). | Critical |
+| FS2 | Shoulder face at the stem root: the annular face of the 39 mm boss that faces the stem end. Axial contact face for APSD-MILLING. | Critical |
+| FS3 | Cross hole, nominal diameter 4 mm, near the stem end. | High |
+| FS4 | Axial hole in the stem end face, nominal diameter 5 mm. | High |
+| U1 | Outer cylindrical surface of the 39 mm boss. Contact surface in the assembly. | Critical |
+| NF1 | Flat flange rear face, opposite the stem. No mating function. | Low |
+
+## Acceptance criteria for a candidate orientation
+
+1. The part fits the build volume at 100 % scale.
+2. The rotation can be reproduced exactly in Slicer Lab: an explicit sequence of 90° button clicks, or an explicit external rotation with axes, angles, order and convention.
+3. Bed contact is stable enough to print. A planar contact is preferred, and any reliance on support or skirt for stability must be stated.
+4. Support is enabled. Support on FS1, FS2 and U1 should be avoided where possible, and any remaining support contact must be stated.
+5. FS3 and FS4 must remain printable, without support that cannot be removed from them.
+6. Layer-dependent strength risks at the stem/flange junction must be stated.
+7. The candidate will be checked by humans and then sliced and simulated in Slicer Lab. The slicer, not your answer, is the authority on support, time and material.
+
+## Required output structure
+
+Answer in two parts.
+
+**(A) A JSON block, exactly in this form:**
+
+```json
+{
+  "primary_candidate": {
+    "rotation_sequence": [["x|y|z", <degrees>], ...],
+    "rotation_convention": "extrinsic, fixed world axes, applied in listed order, right-handed",
+    "slicer_lab_clicks": "<e.g. 'Y' or 'X then Z', or 'not possible - external rotation'>",
+    "part_frame_direction_facing_down": [<x>, <y>, <z>],
+    "bed_contact_surface": "<description / label / surface ID>",
+    "predicted_support_regions": ["..."],
+    "functional_surfaces_at_risk": ["FS?: reason"],
+    "confidence": "low|medium|high"
+  },
+  "alternative_candidates": [ { "...same fields...": "" } ],
+  "uncertainties": ["..."],
+  "human_verification_checks": ["..."]
+}
+```
+
+**(B) A numbered explanation.** Section (B) covers the items listed in the mode-specific instructions.
+
+## Mode-specific input and instructions (Mode I - drawing interpretation)
+
+**Your only geometric input** is the attached labelled isometric drawing of APSD-STEPPE. It is not to scale. You have no 3D model, no dimensions table and no slicer results. Do not assume any information that is not visible in the drawing or stated in the brief. Say explicitly when something is uncertain.
+
+In part (B) of your answer, address these ten points, numbered:
+
+1. The visible geometric features you identify, mapped to the labels FS1–FS4, U1 and NF1 where possible.
+2. Hidden, ambiguous or insufficiently defined features: depths, through/blind holes, rear-face details, fillets, chamfers, dimensions you cannot read.
+3. Your proposed printing orientation, and why.
+4. The exact rotation: axes, angles and rotation order in the stated convention, plus the equivalent Slicer Lab button clicks.
+5. The expected bed-contact surface(s).
+6. Predicted support locations.
+7. Risks to the functional and mating surfaces (FS1, FS2, U1).
+8. Expected printability of the holes (FS3, FS4) and any internal features.
+9. Potential layer-dependent strength risks, especially at the stem/flange junction.
+10. Your uncertainties, and the checks a human should make before slicing.
+
+Give exactly **one unambiguous primary candidate** in the JSON block. Alternatives are optional.
+
+----- This conversation is resumed in a new chat. The message above is the one you received earlier, with the same attachment. Your earlier answer to it was: -----
+
+# Build orientation for APSD-STEPPE: flange rear face (NF1) on the bed, stem vertical
+
+**Recommendation: one "Y" click.** This puts the flat flange rear face (NF1) on the bed, with the stem pointing straight up.
+
+## (A) JSON
+
+```json
+{
+  "primary_candidate": {
+    "rotation_sequence": [["y", 90]],
+    "rotation_convention": "extrinsic, fixed world axes, applied in listed order, right-handed",
+    "slicer_lab_clicks": "Y (one click)",
+    "part_frame_direction_facing_down": [1, 0, 0],
+    "bed_contact_surface": "NF1 - flat flange rear face (part-frame +X normal), assumed fully planar; flange tip points to world -X, stem axis along world +Z",
+    "predicted_support_regions": [
+      "Possibly a small support column inside the FS3 cross hole, under its upper arc (the band within +/-35 deg of the hole crown, about 2.3 mm wide for a 4 mm hole); whether the slicer generates it is uncertain",
+      "No support expected on FS1, FS2 or U1: the stem and boss are vertical cylinders and FS2 faces up",
+      "Conditional: any recess, pocket or relief in the rear face (NF1, hidden in the drawing) would become a ceiling above the bed and need support",
+      "Conditional: if the concentric rings between the boss and the flange are an undercut or relief groove, the groove ceiling at the U1 base would need support"
+    ],
+    "functional_surfaces_at_risk": [
+      "FS1: the Z-seam and layer lines run across the mating cylinder; the diameter is within FDM tolerance only, so test-fit in the APSD-MILLING eye",
+      "FS3: horizontal 4 mm hole; the crown may sag, print slightly oval or undersized, or contain slicer-generated support",
+      "FS2: printed as a top skin (flat and square to the stem), but its axial position is quantised to 0.2 mm layers",
+      "U1: low risk; only at risk if the boss-to-flange transition is an undercut groove"
+    ],
+    "confidence": "medium"
+  },
+  "alternative_candidates": [
+    {
+      "rotation_sequence": [],
+      "rotation_convention": "extrinsic, fixed world axes, applied in listed order, right-handed",
+      "slicer_lab_clicks": "none (initial pose)",
+      "part_frame_direction_facing_down": [0, 0, -1],
+      "bed_contact_surface": "Narrow flange tip only (a small flat or edge; geometry unclear); no stable planar contact, so stability depends on support",
+      "predicted_support_regions": [
+        "Under the full length of the stem (lower part of FS1), from the bed up to the stem",
+        "Under the lower part of the U1 boss cylinder",
+        "Inside the horizontal FS4 axial hole (ceiling arc)",
+        "Under the lower parts of the round flange lobe, depending on the taper angle",
+        "Around the tip for stability"
+      ],
+      "functional_surfaces_at_risk": [
+        "FS1: support contact on the critical mating cylinder, plus stair-stepping on the lower arc",
+        "U1: support contact on the lower part of the critical contact cylinder",
+        "FS4: horizontal hole that may need internal support, which is hard to remove from a blind hole",
+        "FS2: vertical face, unsupported but bordered by support under the stem"
+      ],
+      "confidence": "low"
+    }
+  ],
+  "uncertainties": [
+    "Whether NF1 is fully planar: the rear face is hidden and may carry recesses, text, chamfers or a step",
+    "Nature of the concentric rings between the 39 mm boss and the flange: fillet, step, raised ring or undercut groove",
+    "Meaning of the edge line along the lower flange lobe and the tip: chamfer, step or thickness change",
+    "Whether FS3 is a through hole or blind, and its exact axial position and distance from the stem end face",
+    "Depth of FS4, whether it is blind, and whether it intersects FS3",
+    "Overall dimensions: stem length, flange outline and thickness, total height after rotation (cannot be read from a not-to-scale drawing)",
+    "Presence and size of a fillet at the stem/boss (FS2) junction",
+    "Service loads on the stem (axial vs. bending), which decide whether the interlayer weakness is acceptable",
+    "Whether the Slicer Lab 'Y' button really rotates +90 deg as stated",
+    "Interfaces with APSD-LATHE are not shown; any mating surface there is unknown"
+  ],
+  "human_verification_checks": [
+    "In CAD, confirm that NF1 is a single plane with no recesses, embossing or raised features",
+    "After the Y click, confirm the stem points UP (world +Z) and the first-layer preview shows the full flange outline. If the stem points down, the button sign is opposite: click Y two more times",
+    "Confirm the part fits: height after rotation (flange thickness + boss + stem) <= 210 mm, and the flange footprint fits 250 x 210 mm (the long flange axis now lies along X)",
+    "Slice and inspect the support preview: no support on FS1, FS2 or U1; check whether support appears inside FS3 and whether it can be pushed or drilled out",
+    "Identify the boss/flange ring feature; if it is a groove, check support in it and its contact with U1",
+    "Review the Z-seam position on FS1 and plan light finishing if needed",
+    "Plan to ream FS3 (4 mm) and FS4 (5 mm) and to test-fit FS1 (19.9 mm) in APSD-MILLING",
+    "With the designer, check the stem bending loads against interlayer strength at the FS2 plane, and whether a root fillet exists",
+    "Use the slicer's material and time figures as authoritative, not this estimate"
+  ]
+}
+```
+
+## (B) Explanation
+
+**1. Visible features and labels**
+
+From the stem end towards the rear, the drawing shows:
+- A stem end face with a small concentric hole and a ring around it, possibly a chamfer or counterbore. This is **FS4**.
+- A small hole through the stem wall near the end. This is **FS3**.
+- The stem cylinder, **FS1**.
+- A larger coaxial cylinder: the 39 mm boss. Its outer surface is **U1** and its front annular face, where the stem joins it, is **FS2**.
+- Several concentric arcs between the boss and the flange.
+- A flange with a large rounded upper lobe tapering to a narrow tip. An edge line runs along the lower right of the lobe, and there is a small facet at the tip.
+- **NF1**, the flange rear face, which is only indicated as hidden.
+
+**2. Hidden, ambiguous or undefined features**
+- The depth and through/blind status of FS3 and FS4 are not shown, nor whether they intersect.
+- The rear face (NF1) is not visible, so its flatness is taken from the brief, not the drawing.
+- The concentric arcs at the boss/flange transition could be a fillet, a step, a raised ring or a groove.
+- The ring around FS4 could be a chamfer or a counterbore.
+- The edge line on the flange lobe and the facet at the tip are undefined.
+- I cannot tell whether there is a fillet at the stem root.
+- No overall dimensions can be read, apart from the stated 19.9, 39, 4 and 5 mm.
+
+**3. Proposed orientation and why**
+
+Put NF1, the non-functional flat face, on the bed, with the stem vertical. The part then gets narrower at every step going up: flange, then boss, then stem. So there are essentially no external overhangs, and all three critical surfaces need no support:
+- FS1 and U1 are vertical cylinders, which also gives the best roundness.
+- FS2 faces up.
+
+Every other pose puts the stem horizontal or upside-down:
+- A horizontal stem needs support under FS1 and U1.
+- An upside-down stem needs support under FS2 and the whole flange.
+
+**4. Exact rotation**
+
+Rotate +90° about the world Y axis. That is one click of "Y". With this rotation:
+- Part +X (the NF1 normal) goes to world −Z, so NF1 faces down.
+- Part −X (the stem end) goes to world +Z, so the stem points up.
+- Part −Z (the flange tip) goes to world −X.
+
+The long axis of the flange therefore lies along the 250 mm bed axis. No non-90° rotation is needed.
+
+**5. Bed contact**
+
+NF1 is a large planar face, which should give stable contact if it really is flat. The skirt contributes nothing to adhesion. With no brim, the flange edges, especially the narrow tip, should be watched for lifting.
+
+**6. Predicted support**
+
+Nominally, the only support is possibly a small amount inside the horizontal FS3 hole. With the 55° threshold, only the crown band of the hole, about 2.3 mm wide, counts as an overhang. A 4 mm hole would normally bridge acceptably without support, but with "Everywhere" placement the slicer may still add a small column there.
+
+Two further support regions are conditional:
+- under any rear-face recess in NF1;
+- in the boss/flange transition, if it is an undercut groove.
+
+**7. Risks to FS1, FS2 and U1**
+- **FS1:** gets a Z-seam line and 0.2 mm layer texture. The outer diameter will vary with FDM tolerance, so test-fit it in the APSD-MILLING eye.
+- **FS2:** prints as an upward top skin (5 layers). It should be flat and square to the stem axis, which is good for axial contact. Its height position is quantised to 0.2 mm.
+- **U1:** low risk unless an undercut groove sits at its base.
+- **Contact damage:** none of the three surfaces touches support or the bed.
+
+**8. Holes**
+- **FS4:** vertical and open at the top, so it needs no support and should come out round. Small FDM holes usually print slightly undersized, so plan to ream to 5 mm.
+- **FS3:** horizontal, so expect a slightly drooping or oval crown, possibly with a removable support column. A through hole can be cleared with a 4 mm drill. A blind hole would make removal harder, which needs checking.
+- **FS3 and FS4 together:** if they intersect, the cross hole partly opens into the axial hole. That is printable but needs to be confirmed.
+- **Wall thickness:** the wall around FS4 is about 7.5 mm, comfortably more than the 3 walls (≈1.35 mm).
+
+**9. Layer-dependent strength**
+
+This is the main penalty of the primary orientation. The layer planes are perpendicular to the stem, so the shoulder plane at FS2 coincides with a layer interface. This is also where the cross-section changes from 39 mm to 19.9 mm, and the corner may be sharp, which concentrates stress.
+- **Bending or pull-out loads** on the stem put tension across the layers, which is FDM's weakest direction. Failure would most likely be a clean break at or just above FS2.
+- **Axial compression** onto FS2 is unproblematic.
+- **Section build-up:** the stem section is 3 walls around a 20 % gyroid core, so bending is carried mainly by the walls.
+- **Second interface:** the boss-to-flange junction is a similar, but less critical, plane.
+- **Cooling:** the small stem layers above FS2 are short layers under 100 % fan. This can slightly reduce interlayer bonding.
+
+If bending loads matter, this needs design review, for example a root fillet. The only orientation that avoids this weakness is the alternative candidate, which costs support on FS1 and U1.
+
+**10. Uncertainties and checks**
+
+These are listed in the JSON. The most important are:
+- Confirm NF1 is truly flat.
+- Confirm that after the "Y" click the stem points up, not down.
+- Confirm the total height is ≤ 210 mm.
+- Identify the ring feature between the boss and the flange.
+- Confirm whether FS3 and FS4 are through or blind.
+- Inspect the sliced support preview, especially inside FS3.
+- Get a load-case sign-off for the stem root.
+
+----- End of your earlier answer. Feedback follows. -----
+
+Thank you. A human team member has checked your answer against the CAD model, and your primary candidate (one "Y" click) has been sliced and simulated in Slicer Lab. These are the corrections and the missing geometry, followed by the observed slicer results for your candidate.
+
+## Corrections and supplied geometry (source: Onshape CAD model, checked 2026-12-06)
+
+1. NF1 (flange rear face) is a single flat plane with no recesses, text or raised features.
+2. The ring at the stem end is a 4 mm × 45° chamfer on the outer edge of the stem (Ø19.9 → Ø11.9 at the end face). There is no counterbore at FS4.
+3. The concentric rings between the 39 mm boss and the flange are a concave R2 fillet (a blend). There is no groove or undercut.
+4. FS3 (Ø4) is a through hole perpendicular to the stem axis. Its axis is 7.01 mm from the stem end face, and it intersects FS4.
+5. FS4 (Ø5) is a blind hole, 20 mm deep, ending in a 118° drill point.
+6. There is no fillet at the stem root: the FS1/FS2 corner is sharp.
+7. Overall size is 75 × 50 × 50 mm. After one "Y" click the part measures 75 × 50 mm on the bed and 50 mm high. One "Y" click puts NF1 on the bed with the stem pointing up, as you intended.
+8. The stem service loads are not specified by the assignment.
+
+## Observed slicer results for this candidate
+
+PENDING – fill from this candidate's own confirmation run: layers; print time; total and support filament (g and m); support location and layer range; warnings verbatim; what the preview and simulation show at FS3, FS4 and the stem root. Attach the preview screenshot showing the support.
+
+## Request
+
+Please revise your recommendation in the same JSON + numbered format. State what changed and why. If you keep the orientation, explain why the observed issues are acceptable.

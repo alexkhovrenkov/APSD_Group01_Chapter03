@@ -1,6 +1,6 @@
 # Review of the initial AI responses (G1 per mode, G2)
 
-**Prepared by Claude Code (assistant) on 2026-12-06. STATUS: READY FOR HUMAN REVIEW.** Every check below was made against repository data. A team member must confirm this review and sign the G1 (Mode I / Mode II) and G2 rows in `approval_gates.csv`. The assistant does not sign gates.
+**Prepared by Claude Code (assistant) on 2026-12-06. STATUS: APPROVED by Mario and Julissa on 2026-12-06.** Every check below was made against repository data. A team member must confirm this review and sign the G1 (Mode I / Mode II) and G2 rows in `approval_gates.csv`. The assistant does not sign gates.
 
 **Sources:**
 - responses: `AI/prompts_and_outputs/Mode_I/initial_response.md` and `Mode_II/initial_response.md`, archived unedited in commit `c152c27`;
@@ -78,6 +78,6 @@ H1, the identical orientation, has support markers in the G-code: 0.055 g (18.56
 
 | Gate | Mode I | Mode II |
 |---|---|---|
-| G1 per mode (feature recognition checked) | ready for human sign-off | ready for human sign-off (return the tip-direction correction) |
-| G2 (rotation, envelope, contact, overhang, duplicates) | script checks passed; duplicate of H1; human sign-off needed | same |
+| G1 per mode (feature recognition checked) | PASS (Mario and Julissa) | PASS (Mario and Julissa); return the tip-direction correction |
+| G2 (rotation, envelope, contact, overhang, duplicates) | PASS (Mario and Julissa); duplicate of H1 | PASS (Mario and Julissa); duplicate of H1 |
 | G3 (slice, simulate, feedback iteration) | next: confirmation slice, then a feedback prompt with the corrections and this candidate's own slicer results | same |

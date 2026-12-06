@@ -6,13 +6,13 @@
 |---|---|
 | Provider | Anthropic (Claude) |
 | Model name and version string (as displayed) | Claude Opus 5.5, effort setting High (as reported by the operator; same in both modes) |
-| Session date/time (local) | 2026-12-06; start/end time TO CONFIRM (operator) |
-| Operator (team member) | Julymichy.14 (git account; team member name TO CONFIRM) |
-| Session type (fresh chat; memory/project files off?) | Separate new chat per mode (operator); memory/project-file setting TO CONFIRM |
+| Session date/time (local) | 2026-12-06; duration about 2 min (reported by the operator; clock times not recorded) |
+| Operator (team member) | Julissa (git account Julymichy.14) |
+| Session type (fresh chat; memory/project files off?) | Separate new incognito chat per mode, so no memory or project files |
 | Tools enabled (web/code/files) | TO CONFIRM (operator) |
 | Exact prompt file and git commit used | AI/prompts_and_outputs/session_packets/Mode_I/message.txt at commit 94dd0b6 (message SHA-256 a69ee317d1e89758f9cb82ea983b5fd70943ad2df4dc937e9da9682993388643) |
 | Attached file(s) and SHA-256 | STEPPE_isometric_labelled.png, SHA-256 ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc |
-| Raw export / screenshot of the session | TO ADD (share link or screenshots under Mode_I/raw/) |
+| Raw export / screenshot of the session | NOT AVAILABLE: the incognito chat was closed after the response was copied, so no share link or export exists. The verbatim paste committed in c152c27 is the only record |
 
 
 ## Verbatim response

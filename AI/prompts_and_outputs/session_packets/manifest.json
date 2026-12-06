@@ -1,6 +1,6 @@
 {
   "generated_by": "AI/scripts/build_session_packets.py",
-  "git_commit_of_sources": "c152c27c60e09a43f42881b3872d14dceb0c8f3c",
+  "git_commit_of_sources": "6bfdd9f1e3be079dbc9b72e49bb2ce5f8f8c9238",
   "sources_dirty": true,
   "functional_labels_status": "VERIFIED",
   "packet_status": "READY",
@@ -12,7 +12,12 @@
       "message_chars": 6474,
       "attachment_file": "AI/prompts_and_outputs/session_packets/Mode_I/STEPPE_isometric_labelled.png",
       "attachment_source": "AI/prompts_and_outputs/Mode_I/drawing_input/STEPPE_isometric_labelled.png",
-      "attachment_sha256": "ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc"
+      "attachment_sha256": "ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc",
+      "feedback_message": {
+        "file": "AI/prompts_and_outputs/session_packets/Mode_I/feedback_message.txt",
+        "sha256": "73c5eb10e113c0a8e3bb5bf5ffc0deecfb1d9b00d7c7575d89ae3b0d904d9f32",
+        "ready": false
+      }
     },
     "Mode_II": {
       "message_file": "AI/prompts_and_outputs/session_packets/Mode_II/message.txt",
@@ -20,7 +25,12 @@
       "message_chars": 7105,
       "attachment_file": "AI/prompts_and_outputs/session_packets/Mode_II/mode_II_input.json",
       "attachment_source": "AI/geometry_payload/mode_II_input.json",
-      "attachment_sha256": "75a6a5ff6145d310a8985f91817344bc8357ef564fadb54924f851d6a28241ad"
+      "attachment_sha256": "75a6a5ff6145d310a8985f91817344bc8357ef564fadb54924f851d6a28241ad",
+      "feedback_message": {
+        "file": "AI/prompts_and_outputs/session_packets/Mode_II/feedback_message.txt",
+        "sha256": "f28b8d7a5da2d6836f623a706ae4bde5b0414874c83b6c897c47ffc7b69a7fe5",
+        "ready": false
+      }
     }
   }
 }

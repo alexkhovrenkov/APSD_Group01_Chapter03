@@ -1,6 +1,6 @@
 # Mode I – feedback prompt (G1/G3 iteration)
 
-**STATUS: DRAFT (2026-12-06).** The corrections are filled in from the G1 Onshape check and the archived geometry (`AI/validation/ai_response_review.md`). The slicer section stays **PENDING** until this candidate's own confirmation slice is exported as `Gcode/AI-I.gcode`. Then fill it from that run only, and paste everything between the markers into the **same** Mode I chat.
+**STATUS: DRAFT (2026-12-06).** The corrections are filled in from the G1 Onshape check and the archived geometry (`AI/validation/ai_response_review.md`). The slicer section stays **PENDING** until this candidate's own confirmation slice is exported as `Gcode/AI-I.gcode`. Then fill it from that run only. The original incognito chat was closed, so do not paste this block alone: send `session_packets/Mode_I/feedback_message.txt`, which `build_session_packets.py` assembles from the original message, the archived verbatim response and this block, in a **new incognito chat**, with the same attachment.
 
 Do not mention human runs, rankings, or the other mode's candidate or results.
 
@@ -21,7 +21,7 @@ Thank you. A human team member has checked your answer against the CAD model, an
 
 ## Observed slicer results for this candidate
 
-PENDING – fill from the AI-I confirmation run: layers; print time; total and support filament (g and m); support location and layer range; warnings verbatim; what the preview and simulation show at FS3, FS4 and the stem root. Attach the preview screenshot showing the support.
+PENDING – fill from this candidate's own confirmation run: layers; print time; total and support filament (g and m); support location and layer range; warnings verbatim; what the preview and simulation show at FS3, FS4 and the stem root. Attach the preview screenshot showing the support.
 
 ## Request
 

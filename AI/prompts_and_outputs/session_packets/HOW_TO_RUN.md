@@ -42,3 +42,12 @@ Send both `initial_response.md` files to Claude Code, or tell it they are commit
 - gives you the exact Slicer Lab click sequence for each candidate.
 
 You then slice each one by following `AI/slicer_lab_procedure.md`. Claude Code drafts the feedback prompts from your slicer results.
+
+## Feedback iteration (G3), in a new chat
+
+The original incognito chats were closed, so the feedback replays the conversation in one message:
+
+1. Once the confirmation slice for a mode is exported, Claude Code fills in the slicer results in `../Mode_X/feedback_prompt.md` and rebuilds the packets. `00_FEEDBACK_NOT_READY.txt` then disappears.
+2. Open a **new incognito chat** with the same model and effort setting.
+3. Paste the whole of `feedback_message.txt` and attach the same file as before (and the support-preview screenshot, if the prompt asks for it).
+4. **Before closing the chat:** copy the full answer into `../Mode_X/revised_response.md`, take screenshots of the whole chat into `../Mode_X/raw/`, and note the duration.
