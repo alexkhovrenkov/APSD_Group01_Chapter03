@@ -146,10 +146,12 @@ The gates G1–G4 are tracked per mode in `AI/validation/approval_gates.csv`, an
 
 | | Mode I | Mode II |
 |---|---|---|
-| Session time | 2 + 2 min | 4 + 4 min |
+| AI session time (initial + feedback) | 2 + 2 min | 4 + 4 min |
+| Human verification | about 23 min | about 18 min |
+| **Total** | **about 27 min** | **about 26 min** |
 | Facts supplied in feedback | 8 (CAD geometry, pose/size, and a note that loads are unspecified) | 1 correction + 2 clarifications |
 
-The G1 verification time was not measured.
+The verification times are the team's estimates, reported afterwards. Mode II was verified second, when the team already knew the procedure, so its shorter time is at least partly a learning effect. The shared G1 preparation was not timed.
 
 **Deviations** (`AI/revision_log.csv`):
 
@@ -254,7 +256,8 @@ The G1 verification time was not measured.
 - **Human effort and outcome.**
   - Mode I was given 8 facts plus its slicer results; its confidence rose from medium to high. Mode II already had most of the geometry in its payload.
   - Mode II needed one correction.
-  - The total session time was small for both (4 and 8 min). The time spent on human checking (G1, G2, review) was not measured, so total effort cannot be compared.
+  - Human verification took about 23 min for Mode I and 18 min for Mode II, much longer than the AI sessions (4 and 8 min). Total effort was therefore almost the same: about 27 and 26 min.
+  - The team attributes the faster Mode II check to already knowing the procedure, so the 5 min difference is not evidence that mesh data is quicker to verify.
   - Final outcome per mode: the same orientation as H1.
 
 ### Q9 – recommendation

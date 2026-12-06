@@ -4,3 +4,5 @@ E001,2026-12-06,Julissa,Mode I,Initial AI session (paste prompt; attach drawing;
 E002,2026-12-06,Julissa,Mode II,Initial AI session (paste prompt; attach payload; copy response),,,4,reported by operator,incognito chat; clock times not recorded
 E003,2026-12-06,Julissa,Mode I,Feedback iteration 1 (new incognito chat; paste replay message; copy response),14:12,14:14,2,measured (operator clock times),
 E004,2026-12-06,Julissa,Mode II,Feedback iteration 1 (new incognito chat; paste replay message; copy response),14:19,14:23,4,measured (operator clock times),
+E005,2026-12-06,Team,Mode I,Human verification of the AI answer,,,23,estimated (reported by the team afterwards),approximate; elapsed time rather than person-minutes
+E006,2026-12-06,Team,Mode II,Human verification of the AI answer,,,18,estimated (reported by the team afterwards),approximate; done after Mode I so the team already knew the procedure (learning effect)
