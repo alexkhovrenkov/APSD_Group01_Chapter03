@@ -15,7 +15,8 @@ This folder holds the computational and experimental infrastructure for Part E (
 - G3 passed (Julissa).
 - Quality scores: H1 = AI-I = AI-II 6/10, H2 5, H0 4 (Julissa and Alexei Khovrenkov).
 - G4 passed (Alexei Khovrenkov and Julissa): final orientation one Y click; `Gcode/FINAL.gcode` is byte-identical to H1.
-- Open: one Mode I G1 recording row needs a named approver; the team still has to confirm the lessons learned and the Q8/Q9 wording.
+- All gate rows G1–G4 are PASS.
+- Open: the team still has to confirm the lessons learned and the Q8/Q9 wording.
 
 The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `Part_E_report_draft.md`.
 

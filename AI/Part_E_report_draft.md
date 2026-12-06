@@ -1,6 +1,6 @@
 # Part E – Generative AI for orientation optimisation (DRAFT)
 
-> **Draft status (2026-12-06).** All experimental steps and gates G1–G4 are complete, and their results are reported below. Still open for the team: confirming the drafted lessons learned and the Q8/Q9 wording, and one Mode I G1 recording row in `approval_gates.csv` that needs a named approver.
+> **Draft status (2026-12-06).** All experimental steps and gates G1–G4 are complete, and their results are reported below. Still open for the team: confirming the drafted lessons learned and the Q8/Q9 wording.
 
 ## 1. Research objective and experimental design
 
