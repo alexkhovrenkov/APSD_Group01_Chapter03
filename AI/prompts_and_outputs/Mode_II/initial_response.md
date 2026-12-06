@@ -1,18 +1,19 @@
 # Mode II – initial AI response
 
-**STATUS: PENDING.** No AI session has been run yet. Do not fill this file with reconstructed or summarised text.
+**STATUS: ARCHIVED.** Response pasted by the operator and committed unedited in commit `c152c27`, before any review or feedback. Only this header was filled in afterwards.
 
 | Field | Value |
 |---|---|
-| Provider | PENDING |
-| Model name and version string (as displayed) | PENDING |
-| Session date/time (local) | PENDING |
-| Operator (team member) | PENDING |
-| Session type (fresh chat; memory/project files off?) | PENDING |
-| Tools enabled (web/code/files) | PENDING |
-| Exact prompt file and git commit used | PENDING |
-| Attached file(s) and SHA-256 | PENDING |
-| Raw export / screenshot of the session | PENDING (store under Mode_II/raw/) |
+| Provider | Anthropic (Claude) |
+| Model name and version string (as displayed) | Claude Opus 5.5, effort setting High (as reported by the operator; same in both modes) |
+| Session date/time (local) | 2026-12-06; start/end time TO CONFIRM (operator) |
+| Operator (team member) | Julymichy.14 (git account; team member name TO CONFIRM) |
+| Session type (fresh chat; memory/project files off?) | Separate new chat per mode (operator); memory/project-file setting TO CONFIRM |
+| Tools enabled (web/code/files) | TO CONFIRM (operator) |
+| Exact prompt file and git commit used | AI/prompts_and_outputs/session_packets/Mode_II/message.txt at commit 94dd0b6 (message SHA-256 cd972fd932212fb905947ff6b7094a875d1caf3e3be928155b6e9b98d4831c42) |
+| Attached file(s) and SHA-256 | mode_II_input.json, SHA-256 75a6a5ff6145d310a8985f91817344bc8357ef564fadb54924f851d6a28241ad |
+| Raw export / screenshot of the session | TO ADD (share link or screenshots under Mode_II/raw/) |
+
 
 ## Verbatim response
 

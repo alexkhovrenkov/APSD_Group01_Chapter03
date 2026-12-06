@@ -77,7 +77,12 @@ def test_baseline_orientations_geometry(baseline_results):
     # H1 rests on the flange rear face (NF1) and needs support only in the FS3 cross hole
     assert r["H1"]["bed_contact_area_mm2"] == pytest.approx(2638.04, abs=0.1)
     assert set(r["H1"]["functional_surfaces_needing_support_mm2"]) == {"FS3"}
-    assert all(r[k]["duplicate_status"] == "UNIQUE" for k in r)
+    assert all(r[k]["duplicate_status"] == "UNIQUE" for k in ("H0", "H1", "H2"))
+    # any configured AI candidate that reproduces H1's up-vector must be flagged, never reported as new
+    for k in r:
+        if k.startswith("AI") and np.allclose(r[k]["dims_mm"], r["H1"]["dims_mm"], atol=0.01) and \
+                r[k]["bed_contact_area_mm2"] == pytest.approx(r["H1"]["bed_contact_area_mm2"], abs=0.01):
+            assert r[k]["duplicate_status"].startswith("GEOMETRICALLY EQUIVALENT to H1"), k
 
 
 def test_mirror_candidate_detected(baseline_results):

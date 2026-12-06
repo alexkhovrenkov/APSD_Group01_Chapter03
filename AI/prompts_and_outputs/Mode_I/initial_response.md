@@ -1,18 +1,19 @@
 # Mode I – initial AI response
 
-**STATUS: PENDING.** No AI session has been run yet. Do not fill this file with reconstructed or summarised text.
+**STATUS: ARCHIVED.** Response pasted by the operator and committed unedited in commit `c152c27`, before any review or feedback. Only this header was filled in afterwards.
 
 | Field | Value |
 |---|---|
-| Provider | PENDING |
-| Model name and version string (as displayed) | PENDING |
-| Session date/time (local) | PENDING |
-| Operator (team member) | PENDING |
-| Session type (fresh chat; memory/project files off?) | PENDING |
-| Tools enabled (web/code/files) | PENDING |
-| Exact prompt file and git commit used | PENDING |
-| Attached file(s) and SHA-256 | PENDING |
-| Raw export / screenshot of the session | PENDING (store under Mode_I/raw/) |
+| Provider | Anthropic (Claude) |
+| Model name and version string (as displayed) | Claude Opus 5.5, effort setting High (as reported by the operator; same in both modes) |
+| Session date/time (local) | 2026-12-06; start/end time TO CONFIRM (operator) |
+| Operator (team member) | Julymichy.14 (git account; team member name TO CONFIRM) |
+| Session type (fresh chat; memory/project files off?) | Separate new chat per mode (operator); memory/project-file setting TO CONFIRM |
+| Tools enabled (web/code/files) | TO CONFIRM (operator) |
+| Exact prompt file and git commit used | AI/prompts_and_outputs/session_packets/Mode_I/message.txt at commit 94dd0b6 (message SHA-256 a69ee317d1e89758f9cb82ea983b5fd70943ad2df4dc937e9da9682993388643) |
+| Attached file(s) and SHA-256 | STEPPE_isometric_labelled.png, SHA-256 ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc |
+| Raw export / screenshot of the session | TO ADD (share link or screenshots under Mode_I/raw/) |
+
 
 ## Verbatim response
 

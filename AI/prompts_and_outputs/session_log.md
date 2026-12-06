@@ -1,18 +1,18 @@
 # AI session log (Mode I and Mode II)
 
-**STATUS: READY TO RUN.** G1 passed 2026-12-06; common brief frozen at commit `94dd0b6`. No AI session has been run yet. Fill this in during the sessions, not afterwards from memory.
+**STATUS: INITIAL SESSIONS DONE 2026-12-06; feedback iteration pending.** G1 passed 2026-12-06; common brief frozen at commit `94dd0b6`. No AI session has been run yet. Fill this in during the sessions, not afterwards from memory.
 
 | Field | Mode I | Mode II |
 |---|---|---|
 | Common brief git commit (frozen) | 94dd0b6 | 94dd0b6 |
-| Provider | PENDING | PENDING (same) |
-| Model + version string | PENDING | PENDING (same) |
-| Date / start time / end time | PENDING | PENDING |
-| Operator | PENDING | PENDING |
-| Fresh session, memory/project knowledge off | PENDING | PENDING |
-| Tools enabled | PENDING | PENDING (same) |
+| Provider | Anthropic (Claude) | Anthropic (Claude) |
+| Model + version string | Claude Opus 5.5, effort High (operator) | Claude Opus 5.5, effort High (operator) |
+| Date / start time / end time | 2026-12-06 / TO CONFIRM | 2026-12-06 / TO CONFIRM |
+| Operator | Julymichy.14 (name TO CONFIRM) | Julymichy.14 (name TO CONFIRM) |
+| Fresh session, memory/project knowledge off | new chat; memory setting TO CONFIRM | new chat; memory setting TO CONFIRM |
+| Tools enabled | TO CONFIRM | TO CONFIRM |
 | Attached file | session_packets/Mode_I/STEPPE_isometric_labelled.png, SHA-256 ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc | session_packets/Mode_II/mode_II_input.json, SHA-256 75a6a5ff6145d310a8985f91817344bc8357ef564fadb54924f851d6a28241ad |
-| Initial response archived (file + commit) | PENDING | PENDING |
+| Initial response archived (file + commit) | Mode_I/initial_response.md, c152c27 | Mode_II/initial_response.md, c152c27 |
 | Feedback iteration 1 sent (date) | PENDING | PENDING |
 | Revised response archived | PENDING | PENDING |
 
