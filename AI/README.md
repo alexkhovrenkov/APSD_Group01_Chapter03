@@ -18,7 +18,7 @@ This folder holds the computational and experimental infrastructure for Part E (
 - All gate rows G1–G4 are PASS.
 - Open: the team still has to confirm the lessons learned and the Q8/Q9 wording.
 
-The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `Part_E_report_draft.md`.
+The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `../report.pdf`, section 6.
 
 ## Layout
 
