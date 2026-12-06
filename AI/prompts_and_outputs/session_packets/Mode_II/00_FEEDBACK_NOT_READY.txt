@@ -1,2 +1,0 @@
-The feedback prompt still contains PENDING sections (slicer results of this candidate's confirmation run).
-Do not send feedback_message.txt yet.

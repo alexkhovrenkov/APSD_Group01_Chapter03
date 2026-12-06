@@ -291,7 +291,15 @@ Thank you. A human team member has checked your answer against the CAD model, an
 
 ## Observed slicer results for this candidate
 
-PENDING – fill from this candidate's own confirmation run: layers; print time; total and support filament (g and m); support location and layer range; warnings verbatim; what the preview and simulation show at FS3, FS4 and the stem root. Attach the preview screenshot showing the support.
+Your candidate (one "Y" click) was sliced in Slicer Lab with the fixed configuration. Observed results:
+
+- Layers: 250 (part height 50.0 mm; first layer 0.2 mm, then 0.2 mm).
+- Print time (slicer estimate incl. heating and homing): 2 h 02 min (122.4 min).
+- Filament: 7.88 m, 23.5 g in total.
+- Support: present, but only inside the FS3 cross hole: 18.6 mm of filament (0.055 g), on 18 layers from z = 41.4 mm to z = 44.8 mm. The slicer summary rounds support to 0 % of time and plastic. No support anywhere else; none on FS1, FS2, U1 or inside FS4.
+- Bed contact: the first layer covers the full flange outline (75 × 50 mm footprint).
+- Plastic breakdown: infill 42 %, top/bottom skin 24 %, inner wall 22 %, outer wall 11 %.
+- The preview screenshot of the last layer shows the stem as a vertical cylinder, FS2 and the flange front face as top skins, FS4 open at the top, and a small support column visible inside FS3.
 
 ## Request
 

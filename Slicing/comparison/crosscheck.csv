@@ -14,3 +14,13 @@ H2,total_g,26.7,26.74,0.06,MATCH
 H2,support_g,1.48,1.48,0.01,MATCH
 H2,time_min,156.0,156.22,1.0,MATCH
 H2,predicted bed-contact bbox inside G-code first-layer bbox,"[[140.784, 91.249], [150.0, 93.42]]","[103.813, 83.439, 150.016, 102.08]",0.3 mm inset + 0.5 mm,CONSISTENT
+AI-I,layers,250.0,250,0,MATCH
+AI-I,total_g,23.5,23.51,0.06,MATCH
+AI-I,support_g,0.055,0.055,0.01,MATCH
+AI-I,time_min,122.0,122.43,1.0,MATCH
+AI-I,predicted bed-contact bbox inside G-code first-layer bbox,"[[87.501, 80.001], [162.5, 129.999]]","[87.711, 80.211, 162.29, 129.789]",0.3 mm inset + 0.5 mm,CONSISTENT
+AI-II,layers,250.0,250,0,MATCH
+AI-II,total_g,23.5,23.51,0.06,MATCH
+AI-II,support_g,0.055,0.055,0.01,MATCH
+AI-II,time_min,122.0,122.43,1.0,MATCH
+AI-II,predicted bed-contact bbox inside G-code first-layer bbox,"[[87.501, 80.001], [162.5, 129.999]]","[87.711, 80.211, 162.29, 129.789]",0.3 mm inset + 0.5 mm,CONSISTENT

@@ -1,6 +1,6 @@
 {
   "generated_by": "AI/scripts/build_session_packets.py",
-  "git_commit_of_sources": "6bfdd9f1e3be079dbc9b72e49bb2ce5f8f8c9238",
+  "git_commit_of_sources": "cba0af8d1b444a5b336b859d3d754a0b45c7ae33",
   "sources_dirty": true,
   "functional_labels_status": "VERIFIED",
   "packet_status": "READY",
@@ -15,8 +15,8 @@
       "attachment_sha256": "ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc",
       "feedback_message": {
         "file": "AI/prompts_and_outputs/session_packets/Mode_I/feedback_message.txt",
-        "sha256": "73c5eb10e113c0a8e3bb5bf5ffc0deecfb1d9b00d7c7575d89ae3b0d904d9f32",
-        "ready": false
+        "sha256": "470b60a7e17cd787b543561565414fcbd59356645460f812436e37931a80858e",
+        "ready": true
       }
     },
     "Mode_II": {
@@ -28,8 +28,8 @@
       "attachment_sha256": "75a6a5ff6145d310a8985f91817344bc8357ef564fadb54924f851d6a28241ad",
       "feedback_message": {
         "file": "AI/prompts_and_outputs/session_packets/Mode_II/feedback_message.txt",
-        "sha256": "f28b8d7a5da2d6836f623a706ae4bde5b0414874c83b6c897c47ffc7b69a7fe5",
-        "ready": false
+        "sha256": "b952954d70c441414cdfc1f525236b62260d92b40f26a18319e4b0e91985f29a",
+        "ready": true
       }
     }
   }

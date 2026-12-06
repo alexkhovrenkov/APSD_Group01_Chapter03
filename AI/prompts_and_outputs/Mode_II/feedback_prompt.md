@@ -1,6 +1,6 @@
 # Mode II – feedback prompt (G1/G3 iteration)
 
-**STATUS: DRAFT (2026-12-06).** The corrections are filled in from the review of the archived response (`AI/validation/ai_response_review.md`). The slicer section stays **PENDING** until this candidate's own confirmation slice is exported as `Gcode/AI-II.gcode`. Then fill it from that run only. The original incognito chat was closed, so do not paste this block alone: send `session_packets/Mode_II/feedback_message.txt`, which `build_session_packets.py` assembles from the original message, the archived verbatim response and this block, in a **new incognito chat**, with the same attachment.
+**STATUS: READY (2026-12-06): slicer results filled in from the confirmation run.** The corrections are filled in from the review of the archived response (`AI/validation/ai_response_review.md`). The slicer section stays **PENDING** until this candidate's own confirmation slice is exported as `Gcode/AI-II.gcode`. Then fill it from that run only. The original incognito chat was closed, so do not paste this block alone: send `session_packets/Mode_II/feedback_message.txt`, which `build_session_packets.py` assembles from the original message, the archived verbatim response and this block, in a **new incognito chat**, with the same attachment.
 
 Do not mention human runs, rankings, or the other mode's candidate or results.
 
@@ -16,7 +16,15 @@ Thank you. A human team member has checked your answer against the CAD model and
 
 ## Observed slicer results for this candidate
 
-PENDING – fill from this candidate's own confirmation run: layers; print time; total and support filament (g and m); support location and layer range; warnings verbatim; what the preview and simulation show at FS3, FS4 and the stem root. Attach the preview screenshot showing the support.
+Your candidate (one "Y" click) was sliced in Slicer Lab with the fixed configuration. Observed results:
+
+- Layers: 250 (part height 50.0 mm; first layer 0.2 mm, then 0.2 mm).
+- Print time (slicer estimate incl. heating and homing): 2 h 02 min (122.4 min).
+- Filament: 7.88 m, 23.5 g in total.
+- Support: present, but only inside the FS3 cross hole: 18.6 mm of filament (0.055 g), on 18 layers from z = 41.4 mm to z = 44.8 mm. The slicer summary rounds support to 0 % of time and plastic. No support anywhere else; none on FS1, FS2, U1 or inside FS4.
+- Bed contact: the first layer covers the full flange outline (75 × 50 mm footprint).
+- Plastic breakdown: infill 42 %, top/bottom skin 24 %, inner wall 22 %, outer wall 11 %.
+- The preview screenshot of the last layer shows the stem as a vertical cylinder, FS2 and the flange front face as top skins, FS4 open at the top, and a small support column visible inside FS3.
 
 ## Request
 
