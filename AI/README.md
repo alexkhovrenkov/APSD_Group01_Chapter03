@@ -18,11 +18,11 @@ Every file that needs one of these inputs is marked **PENDING**.
 
 | Path | What it is |
 |---|---|
-| `scripts/` | Python pipeline: `extract_geometry.py`, `analyze_surfaces.py`, `analyze_orientations.py`, `analyze_gcode.py`, `compare_orientations.py`, `prepare_mode_I_drawing.py`, `run_pipeline.py`, shared `geom_core.py` / `project.py`, `config/orientations.json`, `tests/` |
+| `scripts/` | Python pipeline: `extract_geometry.py`, `analyze_surfaces.py`, `analyze_orientations.py`, `analyze_gcode.py`, `compare_orientations.py`, `prepare_mode_I_drawing.py`, `build_session_packets.py`, `run_pipeline.py`, shared `geom_core.py` / `project.py`, `config/orientations.json`, `tests/` |
 | `geometry_payload/` | Mode II data. `mesh_validation.json`, `facets.csv` (26,124 facets, IDs `F00000…`), `vertices.csv`, `surface_groups.csv` (IDs `S001…S016`), `facet_surface_map.csv`, `geometry_manifest.json` (full), **`mode_II_input.json`** (compact AI payload, 22.6 kB), `functional_surfaces.json` (human annotation, **PROPOSED**) |
-| `prompts_and_outputs/` | `common_task_brief.md`, `Mode_I/` (prompt, drawing input, response templates), `Mode_II/` (prompt, response templates), `session_log.md`, protocol `README.md` |
+| `prompts_and_outputs/` | `common_task_brief.md`, `Mode_I/` (prompt, drawing input, response templates), `Mode_II/` (prompt, response templates), **`session_packets/`** (ready-to-paste message + single attachment per mode, `HOW_TO_RUN.md`), `session_log.md`, protocol `README.md` |
 | `orientation_analysis/` | Geometric predictions for every orientation in `config/orientations.json`. **Not for the AI sessions** |
-| `validation/` | `approval_gates.csv` (G1–G4), `quality_rubric.md` + `quality_scores.csv` (PROPOSED/PENDING), `effort_log.csv`, `gcode_validation.csv/.json`, `test_results.txt`, `logs/` |
+| `validation/` | **`G1_checklist.md`**, `approval_gates.csv` (G1–G4), `quality_rubric.md` + `quality_scores.csv` (PROPOSED/PENDING), `effort_log.csv`, `gcode_validation.csv/.json`, `test_results.txt`, `logs/` |
 | `revision_log.csv` | Every event: prompt, response, human correction, approval |
 | `slicer_lab_procedure.md` | Manual Slicer Lab procedure, plus the platform conventions read from its source |
 | `../Slicing/comparison/` | Table 3.3 matrix (`orientation_comparison.csv/.md`), `crosscheck.csv`, charts |
@@ -47,6 +47,7 @@ All commands are run from the repository root with `.venv/bin/python` (or with t
 | Extract and validate geometry | `python AI/scripts/extract_geometry.py` |
 | Surfaces, manifest, Mode II payload | `python AI/scripts/analyze_surfaces.py` |
 | Mode I drawing input | `python AI/scripts/prepare_mode_I_drawing.py` |
+| Session packets (paste-ready) | `python AI/scripts/build_session_packets.py` |
 | Test suite | `python -m pytest AI/scripts/tests -v` |
 | Analyse all configured orientations | `python AI/scripts/analyze_orientations.py` |
 | Analyse one candidate ad hoc | `python AI/scripts/analyze_orientations.py --rot "x:90,z:90" --run-id TEST` (Slicer Lab clicks: `--rot "x,z"`) |
@@ -144,10 +145,10 @@ The geometric support proxy ranks H1 (128.6 mm³) < H2 (9,765 mm³) < H0 (18,174
 
 See `AI/prompts_and_outputs/README.md` and `AI/slicer_lab_procedure.md`.
 
-1. G1: verify the labels, the leader positions on the drawing and the discrepancies above.
+1. G1: work through `AI/validation/G1_checklist.md` (labels, leader positions on the drawing, the discrepancies above).
 2. Approve or edit the quality rubric.
 3. Freeze the brief.
-4. Run Mode I and Mode II in fresh sessions with the same model.
+4. Run Mode I and Mode II in fresh sessions with the same model, pasting from `prompts_and_outputs/session_packets/` (`HOW_TO_RUN.md`).
 5. G2: run `analyze_orientations.py` on each candidate.
 6. G3: slice, simulate and export `AI-I` / `AI-II`, then do one feedback iteration per mode.
 7. G4: select, regenerate and simulate `FINAL`.

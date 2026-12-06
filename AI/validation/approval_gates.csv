@@ -1,8 +1,8 @@
 gate,mode,check,status,evidence_path,approver,date,notes
-G1,Common,Functional-surface labels FS1-FS4/U1/NF1 verified against Onshape assembly,PENDING,AI/geometry_payload/functional_surfaces.json,,,Labels proposed by assistant; must be verified before any AI session
-G1,Common,Scale and units (mm) verified,PENDING,AI/geometry_payload/mesh_validation.json,,,Automated check CONSISTENT_WITH_MM; human confirmation needed
+G1,Common,Functional-surface labels FS1-FS4/U1/NF1 verified against Onshape assembly,IN PROGRESS,AI/geometry_payload/functional_surfaces.json,,,"Dimensions and roles verified 2026-12-06 (FS2 CRITICAL, U1 CRITICAL, NF1 LOW). Leader lines on the Mode I drawing still to check"
+G1,Common,Scale and units (mm) verified,PASSED,AI/geometry_payload/mesh_validation.json,Julymichy.14 (git user; name to be confirmed),2026-12-06,Dimensions measured in Onshape match the STL values in mm (dia 19.9/39/5/4; 7.01; 75.00)
 G1,Common,Coordinate axes in common brief match STL export frame,PENDING,AI/prompts_and_outputs/common_task_brief.md,,,
-G1,Common,Dimensional discrepancies resolved or documented (flange height 75.00 vs reference 75.83; cross-hole position 7.01 mm from stem end),PENDING,AI/geometry_payload/geometry_manifest.json,,,
+G1,Common,Dimensional discrepancies resolved or documented (flange height 75.00 vs reference 75.83; cross-hole position 7.01 mm from stem end),PASSED,AI/geometry_payload/geometry_manifest.json,Julymichy.14 (git user; name to be confirmed),2026-12-06,"Onshape flange height 75.00 = STL/team drawing; instructor reference 75.83 documented as a difference, no re-export needed. Cross hole 7.01 mm from stem end confirmed. Title block 'inches' remains a documented drawing error (values are mm; STL unaffected)"
 G1,Common,Quality rubric approved,PENDING,AI/validation/quality_rubric.md,,,
 G1,Mode I,AI feature recognition checked against drawing/Onshape (visible + hidden features),PENDING,AI/prompts_and_outputs/Mode_I/initial_response.md,,,
 G1,Mode I,Missing/ambiguous geometry supplied to AI recorded,PENDING,AI/prompts_and_outputs/Mode_I/feedback_prompt.md,,,

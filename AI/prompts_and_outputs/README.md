@@ -12,9 +12,13 @@ Claude Code (the assistant that built this infrastructure) has seen the whole re
 
 `AI/scripts/tests/test_pipeline_outputs.py` (tests `test_mode_I_package_isolated`, `test_mode_II_payload_isolated`, `test_mode_II_prompt_isolated`) checks automatically that neither package contains baseline identifiers or results.
 
+## Ready-to-paste packets
+
+`session_packets/` holds one folder per mode: `message.txt` (the brief already inserted into the mode prompt) and the single attachment, plus `manifest.json` with SHA-256 hashes. `AI/scripts/build_session_packets.py` generates them, and `run_pipeline.py` regenerates them on every run, so they cannot drift from the source files. `test_session_packets.py` checks this. Step-by-step instructions for running the sessions in an external chatbot: `session_packets/HOW_TO_RUN.md`. While G1 is open, every packet contains `00_DO_NOT_USE_YET.txt`.
+
 ## Procedure
 
-1. **G1 first.** Verify `AI/geometry_payload/functional_surfaces.json` and the label positions on the drawing in Onshape. If anything changes, regenerate the inputs (`python AI/scripts/run_pipeline.py`). Then freeze `common_task_brief.md` and commit.
+1. **G1 first** (`AI/validation/G1_checklist.md`). Verify `AI/geometry_payload/functional_surfaces.json` and the label positions on the drawing in Onshape. If anything changes, regenerate the inputs (`python AI/scripts/run_pipeline.py`). Then freeze `common_task_brief.md` and commit.
 2. **Pick one image-capable model.** Use the same provider, model and version for both modes, and record the exact version string.
 3. **Mode I.** Open a new chat with no memory, project files or custom instructions. Paste the Mode I prompt (with the brief inserted where indicated), attach the image and send. Copy the full response verbatim into `Mode_I/initial_response.md`, export or screenshot the session into `Mode_I/raw/`, and commit.
 4. **Mode II.** Do the same in another new chat with the Mode II prompt and `mode_II_input.json`.

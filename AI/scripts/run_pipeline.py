@@ -2,7 +2,7 @@
 """Run the complete Part E computational workflow and archive logs.
 
 Steps: Mode I drawing input -> geometry extraction -> surface analysis / Mode II
-payload -> orientation analysis -> G-code validation -> comparison -> (tests).
+payload -> session packets -> orientation analysis -> G-code validation -> comparison -> (tests).
 Logs, dependency versions, Git commit and mesh hashes go to AI/validation/logs/.
 
 Usage: python AI/scripts/run_pipeline.py [--tests] [--skip-drawing]
@@ -25,6 +25,7 @@ STEPS = [
     ("prepare_mode_I_drawing", ["prepare_mode_I_drawing.py"]),
     ("extract_geometry", ["extract_geometry.py"]),
     ("analyze_surfaces", ["analyze_surfaces.py"]),
+    ("build_session_packets", ["build_session_packets.py"]),
     ("analyze_orientations", ["analyze_orientations.py"]),
     ("analyze_gcode", ["analyze_gcode.py"]),
     ("compare_orientations", ["compare_orientations.py"]),

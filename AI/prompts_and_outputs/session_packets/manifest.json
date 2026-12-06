@@ -1,0 +1,26 @@
+{
+  "generated_by": "AI/scripts/build_session_packets.py",
+  "git_commit_of_sources": "f34c7e9762b9032fbea044182aa7af02fe084432",
+  "sources_dirty": true,
+  "functional_labels_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)",
+  "packet_status": "DRAFT - DO NOT USE (gate G1 not passed)",
+  "common_brief_sha256": "bc78e31ae5ae9d4ecaa079d7350ab69f8205a5a0f21cc581a60de3f2b0f041ba",
+  "modes": {
+    "Mode_I": {
+      "message_file": "AI/prompts_and_outputs/session_packets/Mode_I/message.txt",
+      "message_sha256": "a69ee317d1e89758f9cb82ea983b5fd70943ad2df4dc937e9da9682993388643",
+      "message_chars": 6474,
+      "attachment_file": "AI/prompts_and_outputs/session_packets/Mode_I/STEPPE_isometric_labelled.png",
+      "attachment_source": "AI/prompts_and_outputs/Mode_I/drawing_input/STEPPE_isometric_labelled.png",
+      "attachment_sha256": "ef779080ffe37a04e64f5f553abcce47f2f0f52816345984dfe140a6d72ed2bc"
+    },
+    "Mode_II": {
+      "message_file": "AI/prompts_and_outputs/session_packets/Mode_II/message.txt",
+      "message_sha256": "cd972fd932212fb905947ff6b7094a875d1caf3e3be928155b6e9b98d4831c42",
+      "message_chars": 7105,
+      "attachment_file": "AI/prompts_and_outputs/session_packets/Mode_II/mode_II_input.json",
+      "attachment_source": "AI/geometry_payload/mode_II_input.json",
+      "attachment_sha256": "47c87405fcde20fe013ef66b9da3db22118c2bb27157395f98a9c2ee81f26e3d"
+    }
+  }
+}

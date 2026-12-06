@@ -775,19 +775,19 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PROPOSED - PENDING G1 HUMAN VERIFICATION"
+      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
     },
     {
       "label": "FS2",
       "name": "Shoulder face at the stem root (annular face of the 39 mm boss facing the stem end)",
-      "criticality": "CRITICAL (assumed - verify)",
-      "role": "Probable axial locating / contact face for APSD-MILLING (assumption)",
+      "criticality": "CRITICAL",
+      "role": "Axial contact face for APSD-MILLING (verified in the Onshape assembly, 2026-12-06)",
       "matched_surface_groups": [
         "S003"
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PROPOSED - PENDING G1 HUMAN VERIFICATION"
+      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
     },
     {
       "label": "FS3",
@@ -799,7 +799,7 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PROPOSED - PENDING G1 HUMAN VERIFICATION"
+      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
     },
     {
       "label": "FS4",
@@ -811,31 +811,31 @@
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PROPOSED - PENDING G1 HUMAN VERIFICATION"
+      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
     },
     {
       "label": "U1",
       "name": "Outer cylindrical surface of the 39 mm boss",
-      "criticality": "UNKNOWN",
-      "role": "UNKNOWN - may or may not contact APSD-MILLING; verify in Onshape",
+      "criticality": "CRITICAL",
+      "role": "Contact surface in the assembly (verified in Onshape, 2026-12-06). Label ID U1 kept for traceability although the function is no longer unknown",
       "matched_surface_groups": [
         "S008"
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PROPOSED - PENDING G1 HUMAN VERIFICATION"
+      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
     },
     {
       "label": "NF1",
       "name": "Flange rear face (flat face opposite the stem)",
-      "criticality": "LOW (assumed)",
-      "role": "No mating function identified in the assembly drawings (visible/handling face) - verify",
+      "criticality": "LOW",
+      "role": "No mating function (verified in the Onshape assembly, 2026-12-06): visible/handling face",
       "matched_surface_groups": [
         "S001"
       ],
       "match_status": "MATCHED",
       "label_source": "human annotation (functional_surfaces.json)",
-      "label_status": "PROPOSED - PENDING G1 HUMAN VERIFICATION"
+      "label_status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)"
     }
   ],
   "candidate_bed_contact": {

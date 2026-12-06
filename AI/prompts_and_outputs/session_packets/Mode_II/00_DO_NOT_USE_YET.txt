@@ -1,0 +1,4 @@
+Gate G1 has not been passed (AI/geometry_payload/functional_surfaces.json is not VERIFIED).
+Do not paste this packet into any AI session yet. After G1, run
+  python AI/scripts/build_session_packets.py
+and this file disappears.

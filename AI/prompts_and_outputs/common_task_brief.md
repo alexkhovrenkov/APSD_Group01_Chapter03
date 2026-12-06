@@ -1,6 +1,6 @@
 <!--
 COMMON TASK BRIEF - identical text for Mode I and Mode II (book §3.7.1/§3.7.2).
-Version: 1.0 (2026-12-04), prepared by Claude Code (assistant). STATUS: DRAFT - PENDING G1.
+Version: 1.1 (2026-12-06): FS2/U1/NF1 roles verified in Onshape. Prepared by Claude Code (assistant). STATUS: DRAFT - PENDING G1 completion.
 Before use: the team verifies the functional-surface labels (G1) and the profile values, then
 freezes this file (record the git commit hash in session_log.md). Do not edit it between the
 two sessions. Everything between the BEGIN/END markers is pasted verbatim into both sessions.
@@ -57,18 +57,18 @@ These labels are used in both experiments.
 | Label | Surface | Criticality |
 |---|---|---|
 | FS1 | Stem outer cylindrical surface, nominal diameter 19.9 mm. It is inserted into the eye of APSD-MILLING (mating surface). | Critical |
-| FS2 | Shoulder face at the stem root: the annular face of the 39 mm boss that faces the stem end. Probable axial contact face for APSD-MILLING. | Critical (assumed) |
+| FS2 | Shoulder face at the stem root: the annular face of the 39 mm boss that faces the stem end. Axial contact face for APSD-MILLING. | Critical |
 | FS3 | Cross hole, nominal diameter 4 mm, near the stem end. | High |
 | FS4 | Axial hole in the stem end face, nominal diameter 5 mm. | High |
-| U1 | Outer cylindrical surface of the 39 mm boss. Function unknown. | Unknown – treat with care |
-| NF1 | Flat flange rear face, opposite the stem. No mating function identified. | Low |
+| U1 | Outer cylindrical surface of the 39 mm boss. Contact surface in the assembly. | Critical |
+| NF1 | Flat flange rear face, opposite the stem. No mating function. | Low |
 
 ## Acceptance criteria for a candidate orientation
 
 1. The part fits the build volume at 100 % scale.
 2. The rotation can be reproduced exactly in Slicer Lab: an explicit sequence of 90° button clicks, or an explicit external rotation with axes, angles, order and convention.
 3. Bed contact is stable enough to print. A planar contact is preferred, and any reliance on support or skirt for stability must be stated.
-4. Support is enabled. Support on FS1 and FS2 should be avoided where possible, and any remaining support contact must be stated.
+4. Support is enabled. Support on FS1, FS2 and U1 should be avoided where possible, and any remaining support contact must be stated.
 5. FS3 and FS4 must remain printable, without support that cannot be removed from them.
 6. Layer-dependent strength risks at the stem/flange junction must be stated.
 7. The candidate will be checked by humans and then sliced and simulated in Slicer Lab. The slicer, not your answer, is the authority on support, time and material.

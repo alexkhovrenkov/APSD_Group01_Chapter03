@@ -1,6 +1,6 @@
 {
   "_purpose": "HUMAN ANNOTATION INPUT (not extracted from the STL). Functional-surface labels shared by the Mode I and Mode II common brief, and geometric selectors used by analyze_surfaces.py to locate each labelled surface in the mesh.",
-  "status": "PROPOSED - PENDING G1 HUMAN VERIFICATION",
+  "status": "PARTIALLY VERIFIED - PENDING G1 COMPLETION (drawing leader lines, Slicer Lab start pose, rubric, approver name)",
   "proposed_by": "Claude Code (assistant), 2026-12-04, from CAD/STEPPE_drawing.pdf, CAD/assembly_3parts.pdf and CAD/interface_checks.pdf",
   "verified_by": null,
   "verified_date": null,
@@ -28,8 +28,8 @@
     {
       "label": "FS2",
       "name": "Shoulder face at the stem root (annular face of the 39 mm boss facing the stem end)",
-      "role": "Probable axial locating / contact face for APSD-MILLING (assumption)",
-      "criticality": "CRITICAL (assumed - verify)",
+      "role": "Axial contact face for APSD-MILLING (verified in the Onshape assembly, 2026-12-06)",
+      "criticality": "CRITICAL",
       "evidence": "CAD/interface_checks.pdf shows the APSD-MILLING eye seated on the stem next to the boss; contact face not dimensioned",
       "selector": {
         "kind": "PLANE",
@@ -50,7 +50,7 @@
       "name": "Cross hole, nominal diameter 4 mm, near the stem end",
       "role": "Functional hole (pin/fastener hole; exact use not documented)",
       "criticality": "HIGH",
-      "evidence": "CAD/STEPPE_drawing.pdf (O4, 4 mm from stem end)",
+      "evidence": "CAD/STEPPE_drawing.pdf (O4, 4 mm from stem end); dimensions confirmed in Onshape 2026-12-06",
       "selector": {
         "kind": "CYLINDER_CONCAVE",
         "axis": "any",
@@ -63,7 +63,7 @@
       "name": "Axial hole in the stem end, nominal diameter 5 mm",
       "role": "Functional hole (use not documented)",
       "criticality": "HIGH",
-      "evidence": "CAD/STEPPE_drawing.pdf section A-A; reference drawing gives O5 depth 20",
+      "evidence": "CAD/STEPPE_drawing.pdf section A-A; reference drawing gives O5 depth 20; dimensions confirmed in Onshape 2026-12-06",
       "selector": {
         "kind": "CYLINDER_CONCAVE",
         "axis": "x",
@@ -79,8 +79,8 @@
     {
       "label": "U1",
       "name": "Outer cylindrical surface of the 39 mm boss",
-      "role": "UNKNOWN - may or may not contact APSD-MILLING; verify in Onshape",
-      "criticality": "UNKNOWN",
+      "role": "Contact surface in the assembly (verified in Onshape, 2026-12-06). Label ID U1 kept for traceability although the function is no longer unknown",
+      "criticality": "CRITICAL",
       "evidence": "CAD/STEPPE_drawing.pdf (O39)",
       "selector": {
         "kind": "CYLINDER_CONVEX",
@@ -97,8 +97,8 @@
     {
       "label": "NF1",
       "name": "Flange rear face (flat face opposite the stem)",
-      "role": "No mating function identified in the assembly drawings (visible/handling face) - verify",
-      "criticality": "LOW (assumed)",
+      "role": "No mating function (verified in the Onshape assembly, 2026-12-06): visible/handling face",
+      "criticality": "LOW",
       "evidence": "CAD/assembly_3parts.pdf",
       "selector": {
         "kind": "PLANE",
@@ -113,6 +113,14 @@
           "tol_mm": 0.1
         }
       }
+    }
+  ],
+  "verification_record": [
+    {
+      "date": "2026-12-06",
+      "by": "team member (git user Julymichy.14; name to be confirmed)",
+      "method": "Onshape Part Studio Measure tool and assembly inspection, reported to Claude Code",
+      "result": "FS1 dia 19.9, U1 dia 39, FS4 dia 5 depth 20 blind, FS3 dia 4, cross-hole axis 7.01 mm from stem end, flange height 75.00 mm: all confirmed. Roles: FS2 CRITICAL, U1 CRITICAL, NF1 LOW."
     }
   ]
 }
