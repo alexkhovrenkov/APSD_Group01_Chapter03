@@ -13,7 +13,8 @@ This folder holds the computational and experimental infrastructure for Part E (
 - Confirmation slices `Gcode/AI-I.gcode` and `AI-II.gcode` are byte-identical to `H1.gcode`.
 - The one-Y-click program was simulated to completion (screenshots in `Slicing/screenshots/AI-I/`).
 - G3 passed (Julissa).
-- Still PENDING: the team's quality scores, and G4 (final selection, `Gcode/FINAL.gcode`).
+- Quality scores: H1 = AI-I = AI-II 6/10, H2 5, H0 4 (Julissa and Alexei Khovrenkov).
+- Still PENDING: G4 (final selection, `Gcode/FINAL.gcode`).
 
 The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `Part_E_report_draft.md`.
 

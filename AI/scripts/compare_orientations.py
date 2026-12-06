@@ -292,15 +292,23 @@ def plots(rows, out_dir):
     if os.path.exists(note):
         os.remove(note)
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    from matplotlib.transforms import offset_copy
+    groups = {}  # runs at the same (support, score) point, e.g. byte-identical G-code, are drawn side by side
     for r in scored:
-        c, mk = style(r)
-        infeasible = str(r["feasible"]).lower().startswith("no")
-        dup = r["duplicate_reference"].startswith("GEOMETRICALLY")
-        ax.scatter(r["support_g"], r["predicted_quality_score"], s=70, marker=mk,
-                   facecolor="white" if (infeasible or dup) else c, edgecolor=c, linewidth=2, zorder=3)
-        lab = r["run_id"] + (" (infeasible)" if infeasible else "") + (" (duplicate)" if dup else "")
-        ax.annotate(lab, (r["support_g"], r["predicted_quality_score"]), xytext=(6, 4), textcoords="offset points",
-                    color="#333333")
+        groups.setdefault((round(r["support_g"], 4), r["predicted_quality_score"]), []).append(r)
+    for (xg, yg), grp in groups.items():
+        n = len(grp)
+        for i, r in enumerate(grp):
+            c, mk = style(r)
+            infeasible = str(r["feasible"]).lower().startswith("no")
+            dup = r["duplicate_reference"].startswith("GEOMETRICALLY")
+            tr = offset_copy(ax.transData, fig=fig, x=(i - (n - 1) / 2) * 11, y=0, units="points")
+            ax.scatter(xg, yg, s=70, marker=mk, transform=tr,
+                       facecolor="white" if (infeasible or dup) else c, edgecolor=c, linewidth=2, zorder=3)
+        ids = [r["run_id"] + (" (infeasible)" if str(r["feasible"]).lower().startswith("no") else "") for r in grp]
+        lab = " = ".join(ids) + (f"\n(identical G-code, all at {xg:g} g; markers spread for visibility)" if n > 1 else "")
+        ax.annotate(lab, (xg, yg), xytext=((n - 1) / 2 * 11 + 9, 6), textcoords="offset points", color="#333333",
+                    fontsize=8.5)
     # Pareto front: minimise support, maximise quality (feasible, non-duplicate only)
     cand = sorted([r for r in scored if not str(r["feasible"]).lower().startswith("no")],
                   key=lambda r: (r["support_g"], -r["predicted_quality_score"]))
@@ -317,7 +325,9 @@ def plots(rows, out_dir):
           for s in SOURCE_STYLE if any(r["source"] == s for r in scored)]
     hs.append(Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor="#555555", linestyle="",
                      label="hollow = infeasible or duplicate"))
-    ax.legend(handles=hs, frameon=False, fontsize=8, loc="lower right")
+    ax.legend(handles=hs, frameon=False, fontsize=8, loc="upper right")
+    ax.set_ylim(0, 10)
+    ax.set_xlim(-0.25, max(r["support_g"] for r in scored) * 1.15 + 0.1)
     ax.set_xlabel("Support filament (g, from G-code)")
     ax.set_ylabel("Predicted quality score (0-10, approved rubric)")
     ax.set_title("Support demand vs predicted quality", loc="left", fontsize=10)

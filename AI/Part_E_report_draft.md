@@ -1,6 +1,6 @@
 # Part E – Generative AI for orientation optimisation (DRAFT)
 
-> **Draft status (2026-12-06).** The pipeline, gate G1, both AI sessions, both feedback iterations, G2 and the confirmation slices are complete, and their results are reported below. Still **[PENDING]**: the team's quality scores, the final selection (G4) with `Gcode/FINAL.gcode`, and the lessons learned. Do not replace these markers with expected results.
+> **Draft status (2026-12-06).** The pipeline, gate G1, both AI sessions, both feedback iterations, G2 and the confirmation slices are complete, and their results are reported below. Still **[PENDING]**: the final selection (G4) with `Gcode/FINAL.gcode`, and the lessons learned. Do not replace these markers with expected results.
 
 ## 1. Research objective and experimental design
 
@@ -162,16 +162,28 @@ The G1 verification time was not measured.
 
 | Run | Rotation / contact | Layers | Time (min) | Total (g) | Support (g) | Score |
 |---|---|---|---|---|---|---|
-| 1 (H0) | none / arm tip | 375 | 184.3 | 29.85 | 4.68 | [PENDING] |
-| 2 (H1) | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | [PENDING] |
-| 3 (H2) | X / flange rim | 250 | 156.2 | 26.74 | 1.48 | [PENDING] |
-| AI-I | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | [PENDING] |
-| AI-II | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | [PENDING] |
+| 1 (H0) | none / arm tip | 375 | 184.3 | 29.85 | 4.68 | 4 |
+| 2 (H1) | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | 6 |
+| 3 (H2) | X / flange rim | 250 | 156.2 | 26.74 | 1.48 | 5 |
+| AI-I | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | 6 (= H1) |
+| AI-II | Y / flange rear face | 250 | 122.4 | 23.51 | 0.055 | 6 (= H1) |
 | Final | [PENDING] | | | | | |
 
 **Independent checks.** For H0–H2 the layer counts, masses and times were re-derived from the G-code, and all match the team table (`Slicing/comparison/crosscheck.csv`). The predicted bed-contact footprints fall inside the G-code first-layer extents, which confirms that the rotation convention matches Slicer Lab's. The geometric support proxy ranks the human runs in the same order as the measured support.
 
-**Quality scores.** `AI/validation/quality_rubric.md` is a PROPOSED rubric that awaits team approval. The Pareto plot (`support_vs_quality.png`) is generated only when approved scores exist [PENDING].
+**Quality scores** (rubric approved at G1; scored independently by Julissa and Alexei Khovrenkov on 2026-12-06; `AI/validation/quality_scores.csv`, `quality_scoring_worksheet.md`):
+
+| Run | Q1 bed | Q2 support access | Q3 FS1/FS2/U1 | Q4 holes | Q5 strength | Total /10 |
+|---|---|---|---|---|---|---|
+| H0 | 0 | 0 | 1 | 1 | 2 | 4 |
+| H1 = AI-I = AI-II | 2 | 1 | 2 | 1 | 0 | **6** |
+| H2 | 1 | 0 | 1 | 1 | 2 | 5 |
+
+- In the first pass both scorers scored Q3 as strength, mirroring Q5. After the mismatch with the rubric wording was pointed out, they corrected it.
+- Their only disagreement was H2 Q3 (2 vs 1) in the first pass; they agreed on 1.
+- AI-I and AI-II were not scored separately, because their G-code is identical to H1's.
+- In `Slicing/comparison/support_vs_quality.png`, H1 = AI-I = AI-II has both the least support and the highest score, so no other run beats it on both axes.
+- H1 loses its points on Q5 (strength) and on the FS3 support (Q2, Q4).
 
 **Differences against H1** (the feasible human run with the lowest support): **zero** for both AI modes. Their G-code is byte-identical to H1's (`analyze_gcode.py` → `byte_identical_to`), so time, material, support and layers are the same. Against H0 and H2, the AI orientation saves 4.62 g and 1.43 g of support and 61.9 and 33.8 min of print time.
 
@@ -234,4 +246,4 @@ Lessons learned: [PENDING – team].
 - an explicit argument that the FS3 support cannot be avoided without moving support onto FS1 and U1;
 - a flag for the strength risk at the sharp stem root.
 
-**Trade-off.** The layers run perpendicular to the stem, so bending or pull-out at the sharp FS1/FS2 corner (z = 20 mm) is carried by interlayer bonds. Avoiding this would need the stem horizontal (H2-type), which costs about 27× the support (1.48 g), support on FS1/U1/FS4, and 33.8 min more. Without specified loads, the support-first objective favours the Y orientation. Quality scores [PENDING – team, `quality_scores.csv`].
+**Trade-off.** The layers run perpendicular to the stem, so bending or pull-out at the sharp FS1/FS2 corner (z = 20 mm) is carried by interlayer bonds. Avoiding this would need the stem horizontal (H2-type), which costs about 27× the support (1.48 g), support on FS1/U1/FS4, and 33.8 min more. Without specified loads, the support-first objective favours the Y orientation. On the approved rubric, H1 = AI-I = AI-II scores 6/10, against 5 (H2) and 4 (H0). Its only zero is Q5 (strength); H0 and H2 score 2 there but 0 on support access.

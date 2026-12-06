@@ -71,6 +71,8 @@ Q3 and Q5 pull in opposite directions (round FS1 vs strength). That is expected 
 
 | Run | Q1 | Q2 | Q3 | Q4 | Q5 | Total /10 | Scorer A | Scorer B | Notes on disagreements |
 |---|---|---|---|---|---|---|---|---|---|
-| H0 | | | | | | | | | |
-| H1 (= AI-I = AI-II) | | | | | | | | | |
-| H2 | | | | | | | | | |
+| H0 | 0 | 0 | 1 | 1 | 2 | **4** | first 0-0-2-1-2, final 0-0-1-1-2 | first 0-0-2-1-2, final 0-0-1-1-2 | Q3 corrected (first pass scored strength) |
+| H1 (= AI-I = AI-II) | 2 | 1 | 2 | 1 | 0 | **6** | first 2-1-0-1-0, final 2-1-2-1-0 | first 2-1-0-1-0, final 2-1-2-1-0 | Q3 corrected (first pass scored strength) |
+| H2 | 1 | 0 | 1 | 1 | 2 | **5** | first 1-0-2-1-2, final 1-0-1-1-2 | first 1-0-1-1-2, final 1-0-1-1-2 | Q3 first pass 2 vs 1; agreed 1 after correction |
+
+Scored 2026-12-06 by Julissa (A) and Alexei Khovrenkov (B), independently. Q3 was first scored as strength (mirroring Q5); the assistant pointed out the mismatch with the rubric wording, and the scorers corrected Q3 to H0 1, H1 2, H2 1.
