@@ -149,7 +149,7 @@
       "functional_surfaces_under_support_landing_mm2": {
         "FS4": 47.032
       },
-      "functional_label_status": "PROPOSED - pending G1 verification (see functional_surfaces.json)",
+      "functional_label_status": "VERIFIED (functional_surfaces.json)",
       "rigid_transform_checks": {
         "triangle_count_preserved": true,
         "surface_area_rel_error": 0.0,
@@ -272,7 +272,7 @@
       "functional_surfaces_under_support_landing_mm2": {
         "FS3": 34.325
       },
-      "functional_label_status": "PROPOSED - pending G1 verification (see functional_surfaces.json)",
+      "functional_label_status": "VERIFIED (functional_surfaces.json)",
       "rigid_transform_checks": {
         "triangle_count_preserved": true,
         "surface_area_rel_error": 0.0,
@@ -411,7 +411,7 @@
         "FS3": 37.095,
         "FS4": 57.358
       },
-      "functional_label_status": "PROPOSED - pending G1 verification (see functional_surfaces.json)",
+      "functional_label_status": "VERIFIED (functional_surfaces.json)",
       "rigid_transform_checks": {
         "triangle_count_preserved": true,
         "surface_area_rel_error": 0.0,
@@ -534,7 +534,7 @@
       "functional_surfaces_under_support_landing_mm2": {
         "FS3": 34.325
       },
-      "functional_label_status": "PROPOSED - pending G1 verification (see functional_surfaces.json)",
+      "functional_label_status": "VERIFIED (functional_surfaces.json)",
       "rigid_transform_checks": {
         "triangle_count_preserved": true,
         "surface_area_rel_error": 0.0,
@@ -659,7 +659,7 @@
       "functional_surfaces_under_support_landing_mm2": {
         "FS3": 34.325
       },
-      "functional_label_status": "PROPOSED - pending G1 verification (see functional_surfaces.json)",
+      "functional_label_status": "VERIFIED (functional_surfaces.json)",
       "rigid_transform_checks": {
         "triangle_count_preserved": true,
         "surface_area_rel_error": 0.0,

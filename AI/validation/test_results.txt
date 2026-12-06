@@ -1,4 +1,4 @@
-# pytest run 2026-12-06T14:30:55  commit 5a141ffc90bb4196c5d993bb226764acbe7c09e5  dirty=True
+# pytest run 2026-12-06T14:32:45  commit d149e855fb430bef3c888744cdb058e5ecd06209  dirty=True
 # python 3.13.12
 ============================= test session starts ==============================
 platform darwin -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /Users/julissabarahona/Desktop/APSD_CH_3/APSD_Group01_Chapter03/.venv/bin/python
@@ -88,4 +88,4 @@ AI/scripts/tests/test_session_packets.py::test_draft_marker_follows_g1_status PA
 AI/scripts/tests/test_session_packets.py::test_committed_packets_match_sources PASSED [ 98%]
 AI/scripts/tests/test_session_packets.py::test_feedback_replay_is_faithful_and_isolated PASSED [100%]
 
-============================= 82 passed in 24.44s ==============================
+============================= 82 passed in 23.33s ==============================

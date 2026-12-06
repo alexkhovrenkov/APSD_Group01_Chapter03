@@ -1,6 +1,6 @@
 # Part E – Generative AI for orientation optimisation (DRAFT)
 
-> **Draft status (2026-12-06).** The pipeline, gate G1, both AI sessions, both feedback iterations, G2 and the confirmation slices are complete, and their results are reported below. Still **[PENDING]**: the G3 sign-off, the team's quality scores, the final selection (G4) with `Gcode/FINAL.gcode`, and the lessons learned. Do not replace these markers with expected results.
+> **Draft status (2026-12-06).** The pipeline, gate G1, both AI sessions, both feedback iterations, G2 and the confirmation slices are complete, and their results are reported below. Still **[PENDING]**: the team's quality scores, the final selection (G4) with `Gcode/FINAL.gcode`, and the lessons learned. Do not replace these markers with expected results.
 
 ## 1. Research objective and experimental design
 
@@ -139,7 +139,7 @@ The gates G1–G4 are tracked per mode in `AI/validation/approval_gates.csv`, an
 |---|---|
 | G1 common | PASS 2026-12-06, Ezgi Kutlu and Alexei Khovrenkov. Onshape confirmed every dimension and the 75.00 mm flange height (the STL was kept). FS2 and U1 set to CRITICAL, NF1 to LOW. The rubric was approved |
 | G1 per mode, G2 | PASS, Mario and Julissa |
-| G3 | Sliced, exported (byte-identical to H1) and simulated to completion: 2:02:26, 7.88 m / 23.5 g, no motion or deposition problems visible (`Slicing/screenshots/AI-I/AI-I_6…9`). Feedback iterations archived. Team sign-off [PENDING] |
+| G3 | Sliced, exported (byte-identical to H1) and simulated to completion: 2:02:26, 7.88 m / 23.5 g, no motion or deposition problems visible (`Slicing/screenshots/AI-I/AI-I_6…9`). Feedback iterations archived. PASS, Julissa |
 | G4 | [PENDING] |
 
 **Human interventions and effort** (operator-reported, `effort_log.csv`):

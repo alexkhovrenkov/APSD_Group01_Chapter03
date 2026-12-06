@@ -12,7 +12,8 @@ This folder holds the computational and experimental infrastructure for Part E (
 - Mode I and Mode II sessions and one feedback iteration each are done (Claude Opus 5.5, High). Both recommend one Y click, which is geometrically equivalent to H1.
 - Confirmation slices `Gcode/AI-I.gcode` and `AI-II.gcode` are byte-identical to `H1.gcode`.
 - The one-Y-click program was simulated to completion (screenshots in `Slicing/screenshots/AI-I/`).
-- Still PENDING: the G3 sign-off, the team's quality scores, and G4 (final selection, `Gcode/FINAL.gcode`).
+- G3 passed (Julissa).
+- Still PENDING: the team's quality scores, and G4 (final selection, `Gcode/FINAL.gcode`).
 
 The review of the AI answers is in `validation/ai_response_review.md`; the findings are in `Part_E_report_draft.md`.
 

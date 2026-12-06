@@ -165,7 +165,11 @@ def evaluate(tri0, R, prof, face_group=None, labels=None, com0=None):
         out["functional_surfaces_needing_support_mm2"] = fs(out["overhang_area_by_surface_group_mm2"])
         out["functional_surfaces_in_bed_contact_mm2"] = fs(out["bed_contact_area_by_surface_group_mm2"])
         out["functional_surfaces_under_support_landing_mm2"] = fs(out["support_landing_area_on_model_by_surface_group_mm2"])
-        out["functional_label_status"] = "PROPOSED - pending G1 verification (see functional_surfaces.json)"
+        try:
+            out["functional_label_status"] = json.load(open(os.path.join(pj.PAYLOAD_DIR, "functional_surfaces.json"))).get(
+                "status", "UNKNOWN") + " (functional_surfaces.json)"
+        except (OSError, ValueError):
+            out["functional_label_status"] = "UNKNOWN (functional_surfaces.json not readable)"
     else:
         out["functional_surface_evaluation"] = "NOT AVAILABLE (run analyze_surfaces.py first)"
 
